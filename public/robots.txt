@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://femzykentltd.github.io/Westgate-Las-Vegas-Resort-Casino/sitemap.xml
+Sitemap: https://westgate-las-vegas-resort-casino.vercel.app/sitemap.xml
