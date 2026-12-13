@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -10,19 +10,25 @@
   --color-charcoal: #181820;
   --color-champagne: #D4AF37;
   --color-champagne-light: #E8CA68;
-  --color-champagne-deep: #9E7E21;
+  --color-champagne-deep: #5E450B;
   --color-alabaster: #F8F5EE;
   --color-parchment: #EFE9DC;
   --color-ivory: #FAF7F2;
-  --color-pewter: #A6A196;
+  --color-pewter: #DDD7CB;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     background-color: #09090B;
     color: #FAF7F2;
+    color-scheme: dark;
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
@@ -33,6 +39,29 @@
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  select option {
+    background-color: #111116;
+    color: #FAF7F2;
+  }
+
+  .surface-light {
+    color-scheme: light;
+  }
+
+  .surface-light select option {
+    background-color: #FFFFFF;
+    color: #121216;
   }
 
   .tabular-nums {
@@ -40,9 +69,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid #D4AF37;
+    outline: 2px solid #E8CA68;
     outline-offset: 3px;
   }
+}
+
+.hero-text-shadow {
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.88), 0 1px 4px rgba(0, 0, 0, 0.92);
 }
 
 @keyframes luxuryShimmer {

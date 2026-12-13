@@ -24,11 +24,11 @@ export function VerifiedImage({
   if (errored) {
     return (
       <div
-        className={`${wrapperClassName} flex flex-col items-center justify-center border border-[#D4AF37]/25 bg-[#0D0D12] p-6 text-center`}
+        className={`${wrapperClassName} flex flex-col items-center justify-center border border-[#D4AF37]/30 bg-[#0D0D12] p-6 text-center`}
         role="img"
         aria-label={alt}
       >
-        <svg viewBox="0 0 40 40" className="h-9 w-9 opacity-85" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 40 40" className="h-9 w-9" fill="none" aria-hidden="true">
           <path d="M20 4L25 14H15L20 4Z" fill="#E8CA68" />
           <path d="M11 8L15.5 16H8.5L11 8Z" fill="#D4AF37" />
           <path d="M29 8L31.5 16H24.5L29 8Z" fill="#D4AF37" />
@@ -37,10 +37,10 @@ export function VerifiedImage({
             fill="#FAF7F2"
           />
         </svg>
-        <p className="mt-2 font-mono text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase">
+        <p className="mt-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#E8CA68] uppercase">
           Westgate Las Vegas
         </p>
-        <p className="mt-1 max-w-xs text-xs text-[#A6A196]">{alt}</p>
+        <p className="mt-1 max-w-xs text-sm text-[#DDD7CB]">{alt}</p>
       </div>
     )
   }

@@ -38,7 +38,7 @@ All copy, policies, room specifications, dining venues, amenities, and links in 
 
 - **Framework:** React 19 + TypeScript + React Router v7
 - **Build & Quality Tooling:** Vite 8 + Oxlint + Vitest + Testing Library
-- **Styling & Motion:** Tailwind CSS v4 + Motion (`motion/react`) + Lucide Icons
+- **Styling, Typography & Motion:** Tailwind CSS v4 + Playfair Display, Plus Jakarta Sans & JetBrains Mono (WCAG AAA contrast calibrated across dark Obsidian and light Alabaster surfaces) + Motion (`motion/react`) + Lucide Icons
 - **Architecture:** 100% static frontend - zero backend, database, authentication, or paid API dependencies. All interactive planners operate transparently in the browser and hand off to official verified channels.
 
 ---

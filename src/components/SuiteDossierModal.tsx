@@ -67,14 +67,14 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
             className="relative z-10 max-h-[88vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#D4AF37]/40 bg-[#111116] text-[#FAF7F2] shadow-2xl"
           >
             {/* Header */}
-            <div className="sticky top-0 z-20 flex items-start justify-between border-b border-white/10 bg-[#14141B]/95 px-6 py-4 backdrop-blur-md">
+            <div className="sticky top-0 z-20 flex items-start justify-between border-b border-white/15 bg-[#14141B]/97 px-6 py-4 backdrop-blur-md">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.22em] text-[#D4AF37] uppercase">
+                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#E8CA68] uppercase">
                   Architectural Suite Dossier · {room.category}
                 </p>
                 <h2
                   id="suite-dossier-title"
-                  className="mt-0.5 font-serif text-2xl font-bold text-[#FAF7F2] sm:text-3xl"
+                  className="mt-1 font-serif text-2xl font-bold text-[#FAF7F2] sm:text-3xl"
                 >
                   {room.name}
                 </h2>
@@ -83,7 +83,7 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
                 type="button"
                 onClick={onClose}
                 aria-label="Close suite dossier"
-                className="rounded-lg border border-white/15 p-2 text-[#A6A196] transition hover:border-[#D4AF37] hover:text-[#FAF7F2]"
+                className="rounded-lg border border-white/20 p-2 text-[#DDD7CB] transition hover:border-[#D4AF37] hover:text-[#FAF7F2]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -93,14 +93,14 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
             <div className="grid gap-6 p-6 lg:grid-cols-12">
               {/* Left: Multi-Photo Gallery */}
               <div className="lg:col-span-6 space-y-3">
-                <div className="relative aspect-[16/11] overflow-hidden rounded-xl border border-white/12">
+                <div className="relative aspect-[16/11] overflow-hidden rounded-xl border border-white/15">
                   <VerifiedImage
                     src={activePhoto}
                     alt={`${room.name} interior view ${photoIdx + 1}`}
                     priority
                   />
                   {room.badge && (
-                    <span className="absolute top-3 left-3 rounded-full border border-[#D4AF37]/40 bg-[#09090B]/90 px-3 py-1 font-mono text-[11px] text-[#E8CA68]">
+                    <span className="absolute top-3 left-3 rounded-full border border-[#D4AF37]/50 bg-[#09090B]/95 px-3.5 py-1 font-mono text-xs font-semibold text-[#E8CA68]">
                       {room.badge}
                     </span>
                   )}
@@ -116,8 +116,8 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
                         aria-label={`View photo ${idx + 1} of ${room.name}`}
                         className={`relative aspect-[16/10] overflow-hidden rounded-lg border transition ${
                           idx === photoIdx
-                            ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/40'
-                            : 'border-white/15 opacity-70 hover:opacity-100'
+                            ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/45'
+                            : 'border-white/20 opacity-80 hover:opacity-100'
                         }`}
                       >
                         <VerifiedImage src={imgSrc} alt={`${room.name} thumbnail ${idx + 1}`} />
@@ -127,18 +127,18 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
                 )}
 
                 {/* Proportional Floor-Area Scale Indicator */}
-                <div className="rounded-xl border border-white/10 bg-[#09090B] p-4">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-[#A6A196] uppercase">
+                <div className="rounded-xl border border-white/15 bg-[#09090B] p-4">
+                  <div className="flex items-center justify-between text-xs sm:text-sm">
+                    <span className="font-mono text-[#DDD7CB] uppercase">
                       Proportional Scale (400 - 15,400 Sq. Ft.)
                     </span>
                     <span className="font-mono font-bold text-[#E8CA68] tabular-nums">
                       {room.sqFt}
                     </span>
                   </div>
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#9E7E21] via-[#D4AF37] to-[#E8CA68]"
+                      className="h-full rounded-full bg-gradient-to-r from-[#B89228] via-[#D4AF37] to-[#E8CA68]"
                       style={{ width: `${scalePercent}%` }}
                     />
                   </div>
@@ -148,48 +148,53 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
               {/* Right: Verified Specs */}
               <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="rounded-xl border border-white/10 bg-[#09090B] p-3">
-                      <span className="inline-flex items-center gap-1.5 text-[#A6A196]">
-                        <Maximize2 className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div className="rounded-xl border border-white/15 bg-[#09090B] p-3.5">
+                      <span className="inline-flex items-center gap-1.5 text-[#C8C1B4]">
+                        <Maximize2 className="h-4 w-4 text-[#D4AF37]" />
                         Floor Area
                       </span>
-                      <p className="mt-1 font-mono text-sm font-semibold text-[#FAF7F2] tabular-nums">
+                      <p className="mt-1 font-mono text-base font-semibold text-[#FAF7F2] tabular-nums">
                         {room.sqFt}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-[#09090B] p-3">
-                      <span className="inline-flex items-center gap-1.5 text-[#A6A196]">
-                        <Users className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <div className="rounded-xl border border-white/15 bg-[#09090B] p-3.5">
+                      <span className="inline-flex items-center gap-1.5 text-[#C8C1B4]">
+                        <Users className="h-4 w-4 text-[#D4AF37]" />
                         Occupancy
                       </span>
-                      <p className="mt-1 font-mono text-sm font-semibold text-[#FAF7F2]">
+                      <p className="mt-1 font-mono text-base font-semibold text-[#FAF7F2]">
                         {room.sleeps}
                       </p>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-white/10 bg-[#09090B] p-3.5 text-xs">
-                    <span className="inline-flex items-center gap-1.5 text-[#E8CA68] font-medium">
+                  <div className="rounded-xl border border-white/15 bg-[#09090B] p-4 text-sm">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#E8CA68]">
                       <BedDouble className="h-4 w-4 text-[#D4AF37]" />
                       {room.bedding}
                     </span>
-                    <p className="mt-1 text-[#A6A196]">
+                    <p className="mt-1.5 text-[#DDD7CB]">
                       <strong className="text-[#FAF7F2]">Refreshment &amp; Bar:</strong>{' '}
                       {room.kitchenette}
                     </p>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-[#A6A196]">{room.description}</p>
+                  <p className="text-sm leading-relaxed text-[#DDD7CB] sm:text-base">
+                    {room.description}
+                  </p>
 
                   <div>
-                    <p className="font-mono text-[11px] tracking-[0.18em] text-[#D4AF37] uppercase">
+                    <p className="font-mono text-xs font-semibold tracking-[0.15em] text-[#E8CA68] uppercase">
                       Verified Suite Highlights
                     </p>
                     <ul className="mt-2.5 space-y-2">
                       {room.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-xs text-[#FAF7F2]/90">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#FAF7F2]"
+                        >
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-[#D4AF37]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -198,7 +203,7 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
+                <div className="flex flex-wrap items-center gap-3 border-t border-white/15 pt-4">
                   <button
                     type="button"
                     onClick={() => {
@@ -206,7 +211,7 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
                       onClose()
                       onReserve(targetId)
                     }}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-3 text-xs font-bold tracking-wider text-[#09090B] uppercase transition hover:bg-[#E8CA68]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-3 text-sm font-bold tracking-wider text-[#09090B] uppercase transition hover:bg-[#E8CA68]"
                   >
                     <Calendar className="h-4 w-4" />
                     <span>Check Official Rates</span>
@@ -217,7 +222,7 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
                       href={room.virtualTourUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D4AF37]/40 px-4 py-3 text-xs font-semibold text-[#E8CA68] transition hover:bg-[#D4AF37]/10"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D4AF37]/45 px-4 py-3 text-sm font-semibold text-[#E8CA68] transition hover:bg-[#D4AF37]/15"
                     >
                       <Eye className="h-4 w-4" />
                       <span>3D Virtual Tour</span>
@@ -228,7 +233,7 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
                       href={room.bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 px-4 py-3 text-xs font-medium text-[#FAF7F2] transition hover:border-[#D4AF37]"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/20 px-4 py-3 text-sm font-semibold text-[#FAF7F2] transition hover:border-[#D4AF37]"
                     >
                       <span>Official Suite Page</span>
                       <ExternalLink className="h-3.5 w-3.5 text-[#D4AF37]" />

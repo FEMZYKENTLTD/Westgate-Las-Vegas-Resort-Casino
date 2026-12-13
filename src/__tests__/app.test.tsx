@@ -82,6 +82,38 @@ describe('Westgate Las Vegas Resort & Casino - Comprehensive Multi-Layer QA Suit
     }
   })
 
+  it('enforces high-contrast WCAG AAA text tokens and forbids sub-12px Tailwind text classes across UI components and pages', () => {
+    const srcDir = path.resolve(process.cwd(), 'src')
+    const uiFiles: string[] = []
+    const walkUi = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === '__tests__') continue
+        const full = path.join(dir, entry.name)
+        if (entry.isDirectory()) walkUi(full)
+        else if (entry.name.endsWith('.tsx')) uiFiles.push(full)
+      }
+    }
+    walkUi(srcDir)
+
+    const forbiddenTinySize = new RegExp('text-\\[(?:8|9|9\\.5|10|11)px\\]')
+    const forbiddenLowContrastGold = new RegExp('text-\\[#9E7E21\\]')
+    const forbiddenMutedTaupe = new RegExp('text-\\[#A6A196\\]')
+
+    for (const filePath of uiFiles) {
+      const content = fs.readFileSync(filePath, 'utf8')
+      const rel = path.relative(process.cwd(), filePath)
+      expect(forbiddenTinySize.test(content), `Sub-12px text class found in ${rel}`).toBe(false)
+      expect(
+        forbiddenLowContrastGold.test(content),
+        `Low-contrast #9E7E21 text found in ${rel}`,
+      ).toBe(false)
+      expect(
+        forbiddenMutedTaupe.test(content),
+        `Muted #A6A196 body text found in ${rel}`,
+      ).toBe(false)
+    }
+  })
+
   it('verifies single-source-of-truth business identity & contact constraints', () => {
     expect(BUSINESS_INFO.name).toBe('Westgate Las Vegas Resort & Casino')
     expect(BUSINESS_INFO.address.full).toBe('3000 Paradise Rd, Las Vegas, NV 89109')
