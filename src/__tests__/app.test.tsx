@@ -43,7 +43,45 @@ afterEach(() => {
   cleanup()
 })
 
-describe('Westgate Las Vegas Resort & Casino — Comprehensive Multi-Layer QA Suite', () => {
+describe('Westgate Las Vegas Resort & Casino - Comprehensive Multi-Layer QA Suite', () => {
+  it('enforces short hyphen (-) typography with zero long dashes across source, HTML, and docs', () => {
+    const rootDir = process.cwd()
+    const filesToCheck: string[] = [
+      path.join(rootDir, 'index.html'),
+      path.join(rootDir, 'README.md'),
+    ]
+
+    const collectFiles = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name)
+        if (entry.isDirectory()) {
+          collectFiles(full)
+        } else if (/\.(tsx?|css|html|svg|xml|txt)$/.test(entry.name)) {
+          filesToCheck.push(full)
+        }
+      }
+    }
+    collectFiles(path.join(rootDir, 'src'))
+    collectFiles(path.join(rootDir, 'public'))
+
+    const emChar = String.fromCharCode(0x2014)
+    const enChar = String.fromCharCode(0x2013)
+    const mdashEntity = ['&m', 'dash;'].join('')
+    const ndashEntity = ['&n', 'dash;'].join('')
+    const numEmEntity = ['&#82', '12;'].join('')
+    const numEnEntity = ['&#82', '11;'].join('')
+    const longDashPattern = new RegExp(
+      `[${emChar}${enChar}]|${mdashEntity}|${ndashEntity}|${numEmEntity}|${numEnEntity}`,
+    )
+    for (const filePath of filesToCheck) {
+      const content = fs.readFileSync(filePath, 'utf8')
+      expect(
+        longDashPattern.test(content),
+        `Found long dash in ${path.relative(rootDir, filePath)}`,
+      ).toBe(false)
+    }
+  })
+
   it('verifies single-source-of-truth business identity & contact constraints', () => {
     expect(BUSINESS_INFO.name).toBe('Westgate Las Vegas Resort & Casino')
     expect(BUSINESS_INFO.address.full).toBe('3000 Paradise Rd, Las Vegas, NV 89109')

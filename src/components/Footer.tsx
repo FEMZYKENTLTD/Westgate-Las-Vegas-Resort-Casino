@@ -28,7 +28,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
               3000 Paradise Rd · Adjacent to LVCC · One Block from the Strip
             </p>
             <h2 className="mt-1.5 text-3xl font-semibold text-[#FAF7F2] sm:text-4xl">
-              Legendary. Vegas. Fun. — Ready When You Are.
+              Legendary. Vegas. Fun. - Ready When You Are.
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -261,7 +261,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#D4AF37]" />
               <div className="text-xs leading-relaxed text-[#A6A196]">
                 <p className="font-semibold tracking-wide text-[#FAF7F2] uppercase">
-                  Independent Commercial Website Proposal — KERIFEM DIGITAL VENTURES
+                  Independent Commercial Website Proposal - KERIFEM DIGITAL VENTURES
                 </p>
                 <p className="mt-1">
                   This website is an independent proposed digital experience designed and engineered

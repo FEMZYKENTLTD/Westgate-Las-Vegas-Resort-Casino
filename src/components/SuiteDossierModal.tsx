@@ -130,7 +130,7 @@ export function SuiteDossierModal({ room, onClose, onReserve }: SuiteDossierModa
                 <div className="rounded-xl border border-white/10 bg-[#09090B] p-4">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono text-[#A6A196] uppercase">
-                      Proportional Scale (400 – 15,400 Sq. Ft.)
+                      Proportional Scale (400 - 15,400 Sq. Ft.)
                     </span>
                     <span className="font-mono font-bold text-[#E8CA68] tabular-nums">
                       {room.sqFt}

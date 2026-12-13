@@ -219,7 +219,7 @@ export function BookingModal({ isOpen, onClose, initialRoomId }: BookingModalPro
               <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-xs text-[#A6A196]">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
                 <p>
-                  This interactive planner prepares your stay parameters on the frontend only—no payment or personal data is collected here. Continuing opens Westgate Resorts’ verified official reservation portal or connects you directly to the 24-hour front desk.
+                  This interactive planner prepares your stay parameters on the frontend only - no payment or personal data is collected here. Continuing opens Westgate Resorts’ verified official reservation portal or connects you directly to the 24-hour front desk.
                 </p>
               </div>
             </div>

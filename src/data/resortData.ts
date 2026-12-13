@@ -168,7 +168,7 @@ export const VERIFIED_DIRECTION_ORIGINS: DirectionOriginPreset[] = [
     recommendedMode: 'walking',
     verifiedDistance: 'Adjacent · 7-Min Walk',
     verifiedNote:
-      'Directly opposite the resort property—walk in 7 minutes or ride the onsite Vegas Loop EV station directly to LVCC.',
+      'Directly opposite the resort property - walk in 7 minutes or ride the onsite Vegas Loop EV station directly to LVCC.',
   },
   {
     id: 'las-vegas-strip',
@@ -208,7 +208,7 @@ export const VERIFIED_RATINGS_LEDGER = [
     highlight: 'Cross-platform verified guest score on listing',
   },
   {
-    venue: 'Chapel of Crystals — Las Vegas',
+    venue: 'Chapel of Crystals - Las Vegas',
     source: 'Google Maps Onsite Venue',
     score: '4.8 ★',
     reviews: '1,317 Reviews',
@@ -310,13 +310,13 @@ export const ACCOMMODATIONS: AccommodationItem[] = [
     category: 'Guestrooms',
     sqFt: '400 sq ft',
     sqFtNum: 400,
-    sleeps: 'Up to 2–4 Guests',
+    sleeps: 'Up to 2-4 Guests',
     bedding: '1 King or 2 Double Beds (Assigned at Check-In)',
     image: 'room-signature-stripview.webp',
     galleryImages: ['room-signature-stripview.webp', 'signature-room-view.jpg'],
     badge: 'Best Value Rate',
     description:
-      'Designed for spontaneous Vegas stays—room configuration is assigned at check-in, delivering full 400 sq. ft. Westgate comfort with walk-in shower and charging nightstands at an exceptional rate.',
+      'Designed for spontaneous Vegas stays - room configuration is assigned at check-in, delivering full 400 sq. ft. Westgate comfort with walk-in shower and charging nightstands at an exceptional rate.',
     highlights: [
       'Room type assigned upon arrival at Front Desk',
       '60-inch LED TV & accent sitting chair',
@@ -380,7 +380,7 @@ export const ACCOMMODATIONS: AccommodationItem[] = [
     category: 'Villas & Sky Villas',
     sqFt: '900+ sq ft',
     sqFtNum: 900,
-    sleeps: 'Up to 4–6 Guests',
+    sleeps: 'Up to 4-6 Guests',
     bedding: '1 King Bed + Queen Sleeper Sofa (2-Bed Option Available)',
     image: 'one-bedroom-villa-living.jpg',
     galleryImages: ['one-bedroom-villa-living.jpg', 'studio-suite-jetted.jpg'],
@@ -442,7 +442,7 @@ export const ACCOMMODATIONS: AccommodationItem[] = [
     ],
     badge: 'Crown Jewel · 15,400 sq ft',
     description:
-      'Experience Las Vegas from the summit in one of the largest hotel suites in the world—the 15,400 sq. ft. Verona Sky Villa featuring imported Italian marble, hand-painted fresco ceilings, crystal chandeliers, private pool, full bar, and media room.',
+      'Experience Las Vegas from the summit in one of the largest hotel suites in the world - the 15,400 sq. ft. Verona Sky Villa featuring imported Italian marble, hand-painted fresco ceilings, crystal chandeliers, private pool, full bar, and media room.',
     highlights: [
       '15,400 sq. ft. palatial Verona Sky Villa residence',
       'Private sky-high pool & sweeping Las Vegas Strip vistas',
@@ -478,7 +478,7 @@ export const DINING_VENUES: DiningVenue[] = [
     category: 'Fine Dining',
     cuisine: 'Prime American Steakhouse',
     rating: '4.5 ★ (757 Google reviews)',
-    priceLevel: '$$–$$$',
+    priceLevel: '$$-$$$',
     hours: 'Opens 5:00 PM (Fine Dining)',
     location: 'Floor 1 · Resort Promenade',
     image: 'dining-edge-steakhouse.jpg',
@@ -734,10 +734,10 @@ export const ENTERTAINMENT_LINEUP: EntertainmentItem[] = [
     title: "Chuck's Arcade",
     subtitle: 'Retro Classics & Modern Interactive Games',
     category: 'Family & Recreation',
-    venueNote: 'North Tower · Daily 10:00 AM – 10:00 PM',
+    venueNote: 'North Tower · Daily 10:00 AM - 10:00 PM',
     image: 'amenity-chucks-arcade.jpg',
     description:
-      'Located in the North Tower (open daily 10:00 AM – 10:00 PM), featuring beloved retro arcade cabinets alongside contemporary interactive skill games.',
+      'Located in the North Tower (open daily 10:00 AM - 10:00 PM), featuring beloved retro arcade cabinets alongside contemporary interactive skill games.',
     url: 'https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/amenities/chucks-arcade/',
   },
 ]
@@ -788,8 +788,8 @@ export const CONCOURSE_WAYFINDER_ZONES = [
       'Onsite Las Vegas Monorail Station (Elevated Strip Rail Platform)',
       'Onsite Vegas Loop Westgate Station (EV Link to LVCC & Resorts World)',
       '225,000 sq. ft. Conference Center (36 Meeting Rooms) & FedEx Business Center',
-      "Chuck's Arcade (North Tower · Daily 10:00 AM – 10:00 PM)",
-      'North Parking Garage — Complimentary EV Charging Stations',
+      "Chuck's Arcade (North Tower · Daily 10:00 AM - 10:00 PM)",
+      'North Parking Garage - Complimentary EV Charging Stations',
     ],
   },
   {
@@ -908,7 +908,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'villa-verona-salon',
     src: 'verona-sky-villa-salon.jpg',
-    title: 'Verona Sky Villa — 15,400 Sq. Ft. Grand Salon',
+    title: 'Verona Sky Villa - 15,400 Sq. Ft. Grand Salon',
     category: 'Rooms & Sky Villas',
     caption:
       'Inside the palatial Verona Sky Villa featuring imported Italian marble floors, coffered ceilings, and crystal chandeliers.',
@@ -916,7 +916,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'villa-verona-bath',
     src: 'verona-sky-villa-bath.jpg',
-    title: 'Verona Sky Villa — Marble Bath & Fireplace',
+    title: 'Verona Sky Villa - Marble Bath & Fireplace',
     category: 'Rooms & Sky Villas',
     caption:
       'Dual vanities, soaking tubs, fireplace, and desert mountain views inside the Verona Sky Villa.',
@@ -924,7 +924,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'villa-elvis-suite',
     src: 'sky-villa-elvis.jpg',
-    title: 'Elvis Presley Sky Villa — Colonnade & Sunken Tub',
+    title: 'Elvis Presley Sky Villa - Colonnade & Sunken Tub',
     category: 'Rooms & Sky Villas',
     caption:
       'Classical columns, fireplace soaking tub, and archival tribute portrait honoring Westgate’s historic showroom legacy.',
@@ -932,7 +932,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'villa-elvis-foyer',
     src: 'sky-villa-elvis-foyer.jpg',
-    title: 'Specialty Sky Villa — Heritage Portrait Gallery',
+    title: 'Specialty Sky Villa - Heritage Portrait Gallery',
     category: 'Rooms & Sky Villas',
     caption:
       'Curated museum-grade portraits and plaque tributes inside Westgate’s penthouse villa corridor.',
@@ -1052,15 +1052,15 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'show-chucks-arcade',
     src: 'amenity-chucks-arcade.jpg',
-    title: "Chuck's Arcade — North Tower",
+    title: "Chuck's Arcade - North Tower",
     category: 'Shows & Entertainment',
     caption:
-      'Retro classics and modern arcade favorites open daily 10:00 AM – 10:00 PM in the North Tower.',
+      'Retro classics and modern arcade favorites open daily 10:00 AM - 10:00 PM in the North Tower.',
   },
   {
     id: 'dining-edge',
     src: 'dining-edge-steakhouse.jpg',
-    title: 'Edge Steakhouse — Prime Cuts & Sides',
+    title: 'Edge Steakhouse - Prime Cuts & Sides',
     category: 'Dining & Lounges',
     caption:
       'Signature prime steak presentation and artisanal accompaniments at Edge Steakhouse (4.5 ★ on Google).',
@@ -1068,7 +1068,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'dining-benihana-1',
     src: 'dining-benihana-chef.webp',
-    title: 'Benihana — Master Teppanyaki Chef',
+    title: 'Benihana - Master Teppanyaki Chef',
     category: 'Dining & Lounges',
     caption:
       'Exhibition-style Japanese teppanyaki culinary artistry at world-famous Benihana (4.3 ★ · 1,752 Google reviews).',
@@ -1084,7 +1084,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'dining-fresco-1',
     src: 'dining-fresco-pasta.jpg',
-    title: 'Fresco Italiano — Handcrafted Pappardelle',
+    title: 'Fresco Italiano - Handcrafted Pappardelle',
     category: 'Dining & Lounges',
     caption:
       'Braised short rib pappardelle and Tuscan-inspired Italian classics at Fresco Italiano (4.1 ★ on Google).',
@@ -1092,7 +1092,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'dining-fresco-2',
     src: 'dining-fresco-meatballs.webp',
-    title: 'Fresco Italiano — Signature Antipasti',
+    title: 'Fresco Italiano - Signature Antipasti',
     category: 'Dining & Lounges',
     caption:
       'House-crafted meatballs in rich tomato ragù with whipped ricotta.',
@@ -1100,7 +1100,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'dining-rikki-tiki',
     src: 'dining-rikki-tiki.jpg',
-    title: 'Rikki Tiki Sushi — Specialty Rolls',
+    title: 'Rikki Tiki Sushi - Specialty Rolls',
     category: 'Dining & Lounges',
     caption:
       'Fresh Japanese sushi and specialty dragon rolls served beside lush gardens and a Koi pond.',
@@ -1108,7 +1108,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'dining-velvet',
     src: 'dining-velvet-bar.jpg',
-    title: 'Velvet Bar — Craft Cocktail Lounge',
+    title: 'Velvet Bar - Craft Cocktail Lounge',
     category: 'Dining & Lounges',
     caption:
       'Handcrafted martinis, reserve spirits, and warm ambient lighting inspired by Kirk Kerkorian’s vision.',
@@ -1124,7 +1124,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'dining-sids',
     src: 'dining-sids-cafe.jpg',
-    title: "Sid's Cafe — Resort Concourse",
+    title: "Sid's Cafe - Resort Concourse",
     category: 'Dining & Lounges',
     caption:
       'Chandelier-lit American cafe serving signature breakfast classics, Monkey Bread, burgers, and salads.',
@@ -1254,7 +1254,7 @@ export const VERIFIED_FAQS: FaqItem[] = [
     category: 'Casino & Dining',
     question: 'What gaming facilities are available inside the casino?',
     answer:
-      'The resort features 95,000 square feet of gaming action, including state-of-the-art slots, video poker, classic table games, a dedicated Las Vegas Poker Room, WOW Casino Rewards, and the Westgate SuperBook®—the World’s Largest Race & Sports Book and home of the SuperContest®.',
+      'The resort features 95,000 square feet of gaming action, including state-of-the-art slots, video poker, classic table games, a dedicated Las Vegas Poker Room, WOW Casino Rewards, and the Westgate SuperBook® - the World’s Largest Race & Sports Book and home of the SuperContest®.',
   },
   {
     id: 'dining-hours',

@@ -161,7 +161,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 >
                   {ACCOMMODATIONS.map((r) => (
                     <option key={r.id} value={r.id}>
-                      {r.name} — {r.sqFt} ({r.sleeps})
+                      {r.name} - {r.sqFt} ({r.sleeps})
                     </option>
                   ))}
                 </select>
@@ -389,7 +389,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
             </div>
           </div>
 
-          {/* Live Entertainment Strip — With Authentic Show Photography */}
+          {/* Live Entertainment Strip - With Authentic Show Photography */}
           <div className="mt-16 border-t border-white/10 pt-12">
             <div className="flex items-center justify-between gap-4">
               <h3 className="font-mono text-xs tracking-[0.22em] text-[#D4AF37] uppercase">

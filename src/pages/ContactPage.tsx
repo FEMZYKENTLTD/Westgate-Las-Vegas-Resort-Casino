@@ -77,7 +77,7 @@ const TRANSIT_MODES = [
     image: 'amenity-conference-center.jpg',
     imageAlt: 'Westgate Las Vegas Conference Center adjacent to LVCC',
     summary:
-      'Situated directly opposite and adjacent to the Las Vegas Convention Center—making Westgate one of the most convenient convention headquarters in Nevada.',
+      'Situated directly opposite and adjacent to the Las Vegas Convention Center - making Westgate one of the most convenient convention headquarters in Nevada.',
     bullets: [
       '7-minute pedestrian walk to Las Vegas Convention Center',
       '1 block east of the Las Vegas Strip (3-minute drive)',
@@ -145,7 +145,7 @@ Personal Notes: ${arrivalNote || 'None added'}`
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A6A196]">
             Directly opposite the Las Vegas Convention Center, one block from the Las Vegas Strip,
-            and 3.5 miles from Harry Reid International Airport—with onsite Monorail and Vegas Loop
+            and 3.5 miles from Harry Reid International Airport - with onsite Monorail and Vegas Loop
             stations.
           </p>
 

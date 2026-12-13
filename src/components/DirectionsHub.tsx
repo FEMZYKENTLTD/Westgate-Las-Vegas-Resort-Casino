@@ -225,7 +225,7 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
           <div className="relative">
             <div className={compact ? 'aspect-[16/9] w-full' : 'aspect-[16/10] min-h-[340px] w-full'}>
               <iframe
-                title="Interactive Google Map — Westgate Las Vegas Resort & Casino at 3000 Paradise Rd"
+                title="Interactive Google Map - Westgate Las Vegas Resort & Casino at 3000 Paradise Rd"
                 src={BUSINESS_INFO.links.googleMapsEmbed}
                 className="h-full w-full border-0"
                 loading="lazy"

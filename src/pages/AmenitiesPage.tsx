@@ -28,7 +28,7 @@ export function AmenitiesPage() {
   const activeZone =
     CONCOURSE_WAYFINDER_ZONES.find((z) => z.id === activeZoneId) || CONCOURSE_WAYFINDER_ZONES[0]
 
-  const generatedBrief = `WESTGATE LAS VEGAS — GROUP & CONVENTION BRIEF
+  const generatedBrief = `WESTGATE LAS VEGAS - GROUP & CONVENTION BRIEF
 Property: ${BUSINESS_INFO.name} (${BUSINESS_INFO.address.full})
 Event / Group Name: ${groupName || 'TBD Group'}
 Event Category: ${eventType}
@@ -200,7 +200,7 @@ Facility Interest: 225,000 sq. ft. Conference Center (36 Meeting Rooms) & FedEx 
                 4.8 ★ (1,317 Google Reviews) · Floor 1
               </p>
               <h3 className="mt-1 font-serif text-2xl font-bold text-[#FAF7F2]">
-                Chapel of Crystals — Las Vegas
+                Chapel of Crystals - Las Vegas
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#A6A196]">
                 Celebrate your Las Vegas wedding or vow renewal right onsite on Floor 1 (opens
@@ -327,7 +327,7 @@ Facility Interest: 225,000 sq. ft. Conference Center (36 Meeting Rooms) & FedEx 
                 </h3>
                 <p className="mt-1 text-xs text-[#5C574F]">
                   Build a structured summary locally in your browser to copy into Westgate’s
-                  official RFP portal or share with your team—no data is transmitted from this
+                  official RFP portal or share with your team - no data is transmitted from this
                   page.
                 </p>
 
