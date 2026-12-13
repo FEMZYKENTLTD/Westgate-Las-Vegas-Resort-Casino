@@ -60,7 +60,7 @@ jobs:
           path: ./dist
 
   deploy:
-    if: needs.build.outputs.pages_enabled == 'success' && github.event_name != 'pull_request'
+    if: needs.build.outputs.pages_enabled == 'success' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
