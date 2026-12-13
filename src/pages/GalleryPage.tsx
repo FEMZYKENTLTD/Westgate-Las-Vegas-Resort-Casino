@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { VerifiedImage } from '../components/VerifiedImage'
 import { GALLERY_PHOTOS, assetUrl } from '../data/resortData'
 
 const GALLERY_CATEGORIES = [
@@ -8,8 +9,9 @@ const GALLERY_CATEGORIES = [
   'Exterior & Transit',
   'Rooms & Sky Villas',
   'Casino & SuperBook®',
-  'Fine Dining',
-  'Pool & Spa',
+  'Shows & Entertainment',
+  'Dining & Lounges',
+  'Pool, Spa & Conventions',
 ] as const
 
 export function GalleryPage() {
@@ -58,9 +60,9 @@ export function GalleryPage() {
             Inside Westgate Las Vegas Resort &amp; Casino
           </h1>
           <p className="mt-3 max-w-2xl text-base text-[#A6A196]">
-            Explore authentic property photography spanning the Paradise Road golden marquee,
-            palatial Sky Villas, the World’s Largest Race &amp; Sports SuperBook®, fine dining, and
-            the palm-lined pool deck.
+            Explore authentic property photography spanning the Paradise Road golden marquee, onsite
+            Monorail platform, palatial Sky Villas, the World’s Largest Race &amp; Sports
+            SuperBook®, stage headliners, fine dining, and convention halls.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Gallery categories">
@@ -116,10 +118,9 @@ export function GalleryPage() {
                   className="relative block aspect-[16/11] w-full overflow-hidden text-left"
                   aria-label={`Open full view: ${photo.title}`}
                 >
-                  <img
-                    src={assetUrl(photo.src)}
+                  <VerifiedImage
+                    src={photo.src}
                     alt={photo.title}
-                    loading="lazy"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
@@ -188,7 +189,7 @@ export function GalleryPage() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="max-w-5xl w-full overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#111116]"
+              className="w-full max-w-5xl overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#111116]"
             >
               <div className="flex max-h-[72vh] items-center justify-center bg-black">
                 <img

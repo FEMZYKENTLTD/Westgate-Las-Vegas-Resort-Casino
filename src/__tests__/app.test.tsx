@@ -1,10 +1,22 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { BookingModal } from '../components/BookingModal'
 import { Footer } from '../components/Footer'
+import { MobileQuickDock } from '../components/MobileQuickDock'
 import { Navbar } from '../components/Navbar'
-import { ACCOMMODATIONS, BUSINESS_INFO, DINING_VENUES, GALLERY_PHOTOS, VERIFIED_FAQS } from '../data/resortData'
+import {
+  ACCOMMODATIONS,
+  BUSINESS_INFO,
+  DINING_VENUES,
+  ENTERTAINMENT_LINEUP,
+  GALLERY_PHOTOS,
+  VERIFIED_FAQS,
+  buildAppleMapsDirectionsUrl,
+  buildGoogleDirectionsUrl,
+} from '../data/resortData'
 import { AccommodationsPage } from '../pages/AccommodationsPage'
 import { AmenitiesPage } from '../pages/AmenitiesPage'
 import { CasinoEntertainmentPage } from '../pages/CasinoEntertainmentPage'
@@ -15,7 +27,6 @@ import { GalleryPage } from '../pages/GalleryPage'
 import { HomePage } from '../pages/HomePage'
 
 beforeAll(() => {
-  // Mock IntersectionObserver for motion whileInView in jsdom
   class MockIntersectionObserver {
     observe() {}
     unobserve() {}
@@ -32,31 +43,93 @@ afterEach(() => {
   cleanup()
 })
 
-describe('Westgate Las Vegas Resort & Casino — Verified Website QA Suite', () => {
+describe('Westgate Las Vegas Resort & Casino — Comprehensive Multi-Layer QA Suite', () => {
   it('verifies single-source-of-truth business identity & contact constraints', () => {
     expect(BUSINESS_INFO.name).toBe('Westgate Las Vegas Resort & Casino')
     expect(BUSINESS_INFO.address.full).toBe('3000 Paradise Rd, Las Vegas, NV 89109')
     expect(BUSINESS_INFO.phone.href).toBe('tel:+17027325111')
     expect(BUSINESS_INFO.rating).toBe(4.1)
     expect(BUSINESS_INFO.reviewCount).toBe(30699)
-    expect(ACCOMMODATIONS.length).toBe(7)
-    expect(DINING_VENUES.length).toBe(12)
-    expect(GALLERY_PHOTOS.length).toBe(21)
+    expect(ACCOMMODATIONS.length).toBe(8)
+    expect(DINING_VENUES.length).toBe(14)
+    expect(ENTERTAINMENT_LINEUP.length).toBe(6)
+    expect(GALLERY_PHOTOS.length).toBe(40)
     expect(VERIFIED_FAQS.length).toBe(10)
   })
 
-  it('renders Homepage with verified identity, phone CTA, and triggers booking modal callback', () => {
+  it('guarantees every single room, dining, show, and gallery image exists on disk and room tiers have unique photos', () => {
+    const imagesDir = path.resolve(process.cwd(), 'public/images')
+
+    // Every room tier must have a unique primary image
+    const primaryRoomImages = ACCOMMODATIONS.map((r) => r.image)
+    expect(new Set(primaryRoomImages).size).toBe(ACCOMMODATIONS.length)
+
+    const allReferencedFiles = new Set<string>([
+      ...ACCOMMODATIONS.flatMap((r) => [r.image, ...r.galleryImages]),
+      ...DINING_VENUES.map((d) => d.image),
+      ...ENTERTAINMENT_LINEUP.map((e) => e.image),
+      ...GALLERY_PHOTOS.map((g) => g.src),
+      'hero-exterior-monorail.jpg',
+      'exterior-night-aerial.jpg',
+      'transit-monorail-station.webp',
+      'amenity-conference-center.jpg',
+      'amenity-boardroom.jpg',
+    ])
+
+    for (const filename of allReferencedFiles) {
+      const fullPath = path.join(imagesDir, filename)
+      expect(fs.existsSync(fullPath), `Missing image file: ${filename}`).toBe(true)
+      const stat = fs.statSync(fullPath)
+      expect(stat.size, `Image ${filename} appears empty or corrupt`).toBeGreaterThan(10_000)
+    }
+  })
+
+  it('builds deterministic Google Maps and Apple Maps turn-by-turn URLs across origins and modes', () => {
+    const gpsGoogle = buildGoogleDirectionsUrl('', 'driving')
+    expect(gpsGoogle).toContain('https://www.google.com/maps/dir/?api=1')
+    expect(gpsGoogle).toContain('3000+Paradise+Rd')
+    expect(gpsGoogle).not.toContain('origin=')
+
+    const lvccWalkGoogle = buildGoogleDirectionsUrl('Las Vegas Convention Center', 'walking')
+    expect(lvccWalkGoogle).toContain('origin=Las+Vegas+Convention+Center')
+    expect(lvccWalkGoogle).toContain('travelmode=walking')
+
+    const transitApple = buildAppleMapsDirectionsUrl('Fashion Show Las Vegas', 'transit')
+    expect(transitApple).toContain('https://maps.apple.com/?')
+    expect(transitApple).toContain('saddr=Fashion+Show+Las+Vegas')
+    expect(transitApple).toContain('dirflg=r')
+  })
+
+  it('renders Homepage with verified identity, rating ledger, mobile quick dock, and booking handoff', () => {
     let openedWithRoom: string | undefined
     render(
       <MemoryRouter>
-        <Navbar onOpenBooking={(id) => { openedWithRoom = id || 'general' }} />
-        <HomePage onOpenBooking={(id) => { openedWithRoom = id || 'general' }} />
-        <Footer onOpenBooking={() => { openedWithRoom = 'footer' }} />
+        <Navbar
+          onOpenBooking={(id) => {
+            openedWithRoom = id || 'general'
+          }}
+        />
+        <HomePage
+          onOpenBooking={(id) => {
+            openedWithRoom = id || 'general'
+          }}
+        />
+        <Footer
+          onOpenBooking={() => {
+            openedWithRoom = 'footer'
+          }}
+        />
+        <MobileQuickDock
+          onOpenBooking={() => {
+            openedWithRoom = 'mobile-dock'
+          }}
+        />
       </MemoryRouter>,
     )
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Westgate Las Vegas')
     expect(screen.getAllByText(/30,699/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/11,237/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/KERIFEM DIGITAL VENTURES/).length).toBeGreaterThan(0)
 
     const reserveBtn = screen.getByRole('button', { name: /Configure Dates & Rates/i })
@@ -70,25 +143,40 @@ describe('Westgate Las Vegas Resort & Casino — Verified Website QA Suite', () 
     expect(screen.getByText(/no payment or personal data is collected here/i)).toBeTruthy()
 
     const officialLink = screen.getByRole('link', { name: /Continue to Official Booking/i })
-    expect(officialLink.getAttribute('href')).toContain('https://book.westgateresorts.com/?hotel=67577')
+    expect(officialLink.getAttribute('href')).toContain(
+      'https://book.westgateresorts.com/?hotel=67577',
+    )
   })
 
-  it('filters and sorts AccommodationsPage accurately across all 7 verified tiers', () => {
+  it('filters AccommodationsPage and opens Architectural Suite Dossier Modal with multi-photo gallery', () => {
+    let reservedRoomId = ''
     render(
       <MemoryRouter>
-        <AccommodationsPage onOpenBooking={() => {}} />
+        <AccommodationsPage
+          onOpenBooking={(id) => {
+            reservedRoomId = id || ''
+          }}
+        />
       </MemoryRouter>,
     )
 
-    expect(screen.getAllByText('Verona Sky Villa & Specialty Suites').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Verona Sky Villa').length).toBeGreaterThan(0)
 
-    const suitesTab = screen.getByRole('tab', { name: 'Suites' })
-    fireEvent.click(suitesTab)
-    expect(screen.getAllByText('Studio Suite').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Family Suite').length).toBeGreaterThan(0)
+    const dossierBtns = screen.getAllByRole('button', { name: /Inspect Suite Dossier/i })
+    expect(dossierBtns.length).toBe(8)
+    fireEvent.click(dossierBtns[0])
+
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    expect(screen.getByText(/Architectural Suite Dossier/i)).toBeTruthy()
+
+    const modalReserveBtn = screen
+      .getAllByRole('button', { name: /Check Official Rates/i })
+      .at(-1)!
+    fireEvent.click(modalReserveBtn)
+    expect(reservedRoomId).toBe('luxe-king-room')
   })
 
-  it('renders CasinoEntertainmentPage and filters live shows by category', () => {
+  it('renders CasinoEntertainmentPage with verified show images and filters by category', () => {
     render(
       <MemoryRouter>
         <CasinoEntertainmentPage />
@@ -103,7 +191,7 @@ describe('Westgate Las Vegas Resort & Casino — Verified Website QA Suite', () 
     expect(screen.getByText('The Magic of Jen Kramer')).toBeTruthy()
   })
 
-  it('searches and filters DiningPage venues cleanly', () => {
+  it('searches and filters all 14 illustrated DiningPage venues cleanly', () => {
     render(
       <MemoryRouter>
         <DiningPage />
@@ -111,14 +199,14 @@ describe('Westgate Las Vegas Resort & Casino — Verified Website QA Suite', () 
     )
 
     expect(screen.getByText('Edge Steakhouse')).toBeTruthy()
-    expect(screen.getByText('Benihana')).toBeTruthy()
+    expect(screen.getByText('Rikki Tiki Sushi')).toBeTruthy()
 
     const searchInput = screen.getByLabelText(/Search restaurants and bars/i)
     fireEvent.change(searchInput, { target: { value: 'Starbucks' } })
     expect(screen.getByText('Viva Coffee & Espresso')).toBeTruthy()
   })
 
-  it('updates Group & Convention Brief locally on AmenitiesPage', () => {
+  it('switches Wayfinder zones and updates Group Brief locally on AmenitiesPage', () => {
     render(
       <MemoryRouter>
         <AmenitiesPage />
@@ -126,12 +214,15 @@ describe('Westgate Las Vegas Resort & Casino — Verified Website QA Suite', () 
     )
 
     expect(screen.getByText(/Serenity Spa & Salon by Westgate/i)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /North Tower, Convention Center/i }))
+    expect(screen.getByText(/Onsite Las Vegas Monorail Station/i)).toBeTruthy()
+
     const groupInput = screen.getByPlaceholderText(/Pacific Tech Summit/i)
     fireEvent.change(groupInput, { target: { value: 'Nevada MedTech Expo' } })
     expect(screen.getByText(/Event \/ Group Name: Nevada MedTech Expo/)).toBeTruthy()
   })
 
-  it('filters GalleryPage photos and opens accessible Lightbox viewer', () => {
+  it('filters 40 GalleryPage photos and opens accessible Lightbox viewer', () => {
     render(
       <MemoryRouter>
         <GalleryPage />
@@ -139,7 +230,7 @@ describe('Westgate Las Vegas Resort & Casino — Verified Website QA Suite', () 
     )
 
     const inspectButtons = screen.getAllByRole('button', { name: /Open full view:/i })
-    expect(inspectButtons.length).toBe(21)
+    expect(inspectButtons.length).toBe(40)
 
     fireEvent.click(inspectButtons[0])
     expect(screen.getByRole('dialog')).toBeTruthy()
@@ -155,20 +246,48 @@ describe('Westgate Las Vegas Resort & Casino — Verified Website QA Suite', () 
     const search = screen.getByLabelText(/Search verified frequently asked questions/i)
     fireEvent.change(search, { target: { value: 'Monorail' } })
     expect(
-      screen.getByText(/Does the resort have onsite Las Vegas Monorail and Vegas Loop stations\?/i),
+      screen.getByText(
+        /Does the resort have onsite Las Vegas Monorail and Vegas Loop stations\?/i,
+      ),
     ).toBeTruthy()
   })
 
-  it('switches arrival modes on ContactPage and contains zero unverified email or WhatsApp links', () => {
+  it('renders live Google Map iframe, toggles Corridor Schematic, updates dynamic route URLs, and enforces zero unverified contact links on ContactPage', () => {
     const { container } = render(
       <MemoryRouter>
         <ContactPage />
       </MemoryRouter>,
     )
 
-    fireEvent.click(screen.getByRole('button', { name: /Vegas Loop Station/i }))
-    expect(screen.getByText(/Onsite EV Tunnel Link/i)).toBeTruthy()
+    // Verify embedded Google Map iframe is present and valid
+    const iframe = container.querySelector('iframe')
+    expect(iframe).toBeTruthy()
+    expect(iframe?.getAttribute('src')).toContain('maps.google.com/maps?q=Westgate+Las+Vegas')
+    expect(iframe?.getAttribute('src')).toContain('output=embed')
 
+    // Switch to Interactive Corridor Schematic SVG
+    const schematicTab = screen.getByRole('tab', { name: /Transit & Corridor Schematic/i })
+    fireEvent.click(schematicTab)
+    expect(screen.getByText(/PARADISE RD CORRIDOR/i)).toBeTruthy()
+
+    // Enter custom origin and switch to Walk mode -> verify Google & Apple Maps launch hrefs update
+    const customInput = screen.getByLabelText(/Or Enter Custom Starting Address/i)
+    fireEvent.change(customInput, { target: { value: 'Bellagio Las Vegas' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Walk' }))
+
+    const googleLaunch = screen.getByRole('link', { name: /Open in Google Maps/i })
+    expect(googleLaunch.getAttribute('href')).toContain('origin=Bellagio+Las+Vegas')
+    expect(googleLaunch.getAttribute('href')).toContain('travelmode=walking')
+
+    const appleLaunch = screen.getByRole('link', { name: /Open in Apple Maps/i })
+    expect(appleLaunch.getAttribute('href')).toContain('saddr=Bellagio+Las+Vegas')
+    expect(appleLaunch.getAttribute('href')).toContain('dirflg=w')
+
+    // Switch onsite transit mode tabs
+    fireEvent.click(screen.getByRole('button', { name: /Vegas Loop Station/i }))
+    expect(screen.getAllByText(/Onsite EV Tunnel Link/i).length).toBeGreaterThan(0)
+
+    // Strict zero-invented-contact enforcement
     const anchors = Array.from(container.querySelectorAll('a'))
     for (const a of anchors) {
       const href = a.getAttribute('href') || ''

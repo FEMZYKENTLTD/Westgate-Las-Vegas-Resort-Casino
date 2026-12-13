@@ -5,16 +5,23 @@ import {
   Compass,
   Copy,
   ExternalLink,
+  FileText,
   Footprints,
   Info,
-  MapPin,
+  Navigation,
   Phone,
   Plane,
   Train,
   Zap,
 } from 'lucide-react'
 import { useState } from 'react'
-import { BUSINESS_INFO, NEARBY_DISTANCES, assetUrl } from '../data/resortData'
+import { DirectionsHub } from '../components/DirectionsHub'
+import { VerifiedImage } from '../components/VerifiedImage'
+import {
+  BUSINESS_INFO,
+  NEARBY_DISTANCES,
+  buildGoogleDirectionsUrl,
+} from '../data/resortData'
 
 const TRANSIT_MODES = [
   {
@@ -22,6 +29,8 @@ const TRANSIT_MODES = [
     label: 'Las Vegas Monorail',
     icon: Train,
     badge: 'Onsite Station',
+    image: 'transit-monorail-station.webp',
+    imageAlt: 'Onsite Westgate Las Vegas Monorail Station platform',
     summary:
       'Step directly from the resort concourse onto the onsite Westgate Las Vegas Monorail Station for rapid, traffic-free connections up and down the Las Vegas Strip corridor.',
     bullets: [
@@ -35,6 +44,8 @@ const TRANSIT_MODES = [
     label: 'Vegas Loop Station',
     icon: Zap,
     badge: 'Onsite EV Tunnel Link',
+    image: 'hero-exterior-monorail.jpg',
+    imageAlt: 'Westgate Las Vegas arrival drive and transit hub',
     summary:
       'The Vegas Loop Westgate Station (EV cars only) links Westgate Las Vegas directly to the Las Vegas Convention Center (LVCC) and Resorts World Las Vegas.',
     bullets: [
@@ -48,6 +59,8 @@ const TRANSIT_MODES = [
     label: 'Airport, Driving & EV',
     icon: Car,
     badge: '3.5 Miles from LAS',
+    image: 'exterior-night-aerial.jpg',
+    imageAlt: 'Nighttime Paradise Road approach to Westgate Las Vegas Resort & Casino',
     summary:
       'Located at 3000 Paradise Rd, just 3.5 miles (approx. 9-minute drive) north of Harry Reid International Airport (formerly McCarran International Airport).',
     bullets: [
@@ -61,6 +74,8 @@ const TRANSIT_MODES = [
     label: 'Convention Walk',
     icon: Footprints,
     badge: '7-Minute Walk',
+    image: 'amenity-conference-center.jpg',
+    imageAlt: 'Westgate Las Vegas Conference Center adjacent to LVCC',
     summary:
       'Situated directly opposite and adjacent to the Las Vegas Convention Center—making Westgate one of the most convenient convention headquarters in Nevada.',
     bullets: [
@@ -72,7 +87,8 @@ const TRANSIT_MODES = [
 ] as const
 
 export function ContactPage() {
-  const [activeTransit, setActiveTransit] = useState<(typeof TRANSIT_MODES)[number]['id']>('monorail')
+  const [activeTransit, setActiveTransit] =
+    useState<(typeof TRANSIT_MODES)[number]['id']>('monorail')
   const [copiedField, setCopiedField] = useState<'address' | 'phone' | null>(null)
   const [arrivalNote, setArrivalNote] = useState('')
   const [noteCopied, setNoteCopied] = useState(false)
@@ -92,9 +108,11 @@ export function ContactPage() {
   const copyPersonalItinerary = async () => {
     const summary = `WESTGATE LAS VEGAS ARRIVAL CARD
 Address: ${BUSINESS_INFO.address.full} (Plus Code: ${BUSINESS_INFO.address.plusCode})
+GPS: ${BUSINESS_INFO.coordinates.lat}, ${BUSINESS_INFO.coordinates.lng}
 24-Hour Front Desk: ${BUSINESS_INFO.phone.display}
 Check-In: ${BUSINESS_INFO.policies.checkIn} | Check-Out: ${BUSINESS_INFO.policies.checkOut}
 Google Maps: ${BUSINESS_INFO.links.googleMapsListing}
+Turn-by-Turn Directions: ${BUSINESS_INFO.links.googleMapsDirections}
 Personal Notes: ${arrivalNote || 'None added'}`
     try {
       await navigator.clipboard.writeText(summary)
@@ -109,18 +127,18 @@ Personal Notes: ${arrivalNote || 'None added'}`
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[#D4AF37]/25 bg-[#09090B] py-20 sm:py-24">
-        <div className="absolute inset-0 opacity-35">
-          <img
-            src={assetUrl('exterior-night-aerial.jpg')}
+        <div className="absolute inset-0 opacity-38">
+          <VerifiedImage
+            src="exterior-night-aerial.jpg"
             alt="Nighttime aerial view of Westgate Las Vegas Resort & Casino at 3000 Paradise Rd"
-            className="h-full w-full object-cover"
+            priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/80 to-[#09090B]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/80 to-[#09090B]/50" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <p className="font-mono text-xs tracking-[0.24em] text-[#E8CA68] uppercase">
-            Location, Directions &amp; Verified Contact
+            Interactive Map, Turn-by-Turn Directions &amp; Verified Contact
           </p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-bold text-[#FAF7F2] sm:text-6xl">
             3000 Paradise Rd, Las Vegas, NV 89109
@@ -130,12 +148,46 @@ Personal Notes: ${arrivalNote || 'None added'}`
             and 3.5 miles from Harry Reid International Airport—with onsite Monorail and Vegas Loop
             stations.
           </p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={BUSINESS_INFO.links.googleMapsDirections}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-3 text-xs font-bold tracking-wider text-[#09090B] uppercase transition hover:bg-[#E8CA68]"
+            >
+              <Navigation className="h-4 w-4" />
+              <span>Google Maps Directions</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={BUSINESS_INFO.links.appleMapsDirections}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/40 bg-[#09090B]/80 px-5 py-3 text-xs font-semibold tracking-wider text-[#FAF7F2] uppercase backdrop-blur-sm transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
+            >
+              <Compass className="h-4 w-4 text-[#D4AF37]" />
+              <span>Apple Maps Directions</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={BUSINESS_INFO.phone.href}
+              className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#09090B]/80 px-5 py-3 font-mono text-xs font-semibold text-[#E8CA68] tabular-nums backdrop-blur-sm transition hover:border-[#D4AF37]"
+            >
+              <Phone className="h-4 w-4 text-[#D4AF37]" />
+              <span>{BUSINESS_INFO.phone.display}</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Verified Contact Cards & Interactive Map / Directions */}
+      {/* Interactive Directions Hub + Verified Contact Desk */}
       <section className="bg-[#09090B] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-12">
+          {/* Full-Width Flagship Directions & Live Map Hub */}
+          <DirectionsHub />
+
+          {/* Lower 2-Column Grid: Verified Contact Details & Onsite Transit Guide */}
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Left: Verified Contact Details */}
             <div className="lg:col-span-5 space-y-5">
@@ -148,7 +200,8 @@ Personal Notes: ${arrivalNote || 'None added'}`
                     {BUSINESS_INFO.address.full}
                   </p>
                   <p className="mt-1 font-mono text-xs text-[#A6A196]">
-                    Plus Code: {BUSINESS_INFO.address.plusCode} · {BUSINESS_INFO.coordinates.display}
+                    Plus Code: {BUSINESS_INFO.address.plusCode} ·{' '}
+                    {BUSINESS_INFO.coordinates.display}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2.5">
                     <button
@@ -164,13 +217,13 @@ Personal Notes: ${arrivalNote || 'None added'}`
                       <span>{copiedField === 'address' ? 'Address Copied' : 'Copy Address'}</span>
                     </button>
                     <a
-                      href={BUSINESS_INFO.links.googleMapsDirections}
+                      href={BUSINESS_INFO.links.resortMapPdf}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-4 py-2 text-xs font-semibold text-[#09090B] uppercase transition hover:bg-[#E8CA68]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/40 bg-[#09090B] px-3.5 py-2 text-xs font-semibold text-[#E8CA68] transition hover:bg-[#D4AF37]/10"
                     >
-                      <Compass className="h-3.5 w-3.5" />
-                      <span>Turn-by-Turn Directions</span>
+                      <FileText className="h-3.5 w-3.5 text-[#D4AF37]" />
+                      <span>Official Property Map PDF</span>
                     </a>
                   </div>
                 </div>
@@ -200,8 +253,8 @@ Personal Notes: ${arrivalNote || 'None added'}`
                     </button>
                   </div>
                   <p className="mt-1.5 text-xs text-[#A6A196]">
-                    24-Hour Front Desk, Security &amp; Concierge · Multilingual staff (English,
-                    Spanish, Chinese, Danish, Tagalog, French, German, Italian, Japanese, Korean).
+                    24-Hour Front Desk, Security &amp; Concierge · Multilingual staff (
+                    {BUSINESS_INFO.spokenLanguages.join(', ')}).
                   </p>
                 </div>
 
@@ -230,50 +283,28 @@ Personal Notes: ${arrivalNote || 'None added'}`
                   <p>
                     <strong className="text-[#FAF7F2]">Verified Channels Notice:</strong> Only
                     verified destination links from the official Google Maps listing are enabled on
-                    this website (Telephone, Google Maps, and Official Westgate Resorts portals).
-                    No public email or WhatsApp address is published on the listing.
+                    this website (Telephone, Google Maps, Apple Maps address routing, and Official
+                    Westgate Resorts portals). No public email or WhatsApp address is published on
+                    the listing.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right: Architectural Location & Transit Explorer */}
+            {/* Right: Interactive Onsite Transit Mode Explorer & Pocket Arrival Card */}
             <div className="lg:col-span-7 space-y-6">
-              {/* Visual Location Card */}
               <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#111116]">
-                <div className="relative aspect-[16/8] overflow-hidden">
-                  <img
-                    src={assetUrl('hero-exterior-monorail.jpg')}
-                    alt="Westgate Las Vegas marquee and Monorail track at 3000 Paradise Rd"
-                    className="h-full w-full object-cover"
-                  />
+                <div className="relative aspect-[16/8] overflow-hidden bg-[#09090B]">
+                  <VerifiedImage src={currentMode.image} alt={currentMode.imageAlt} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="rounded-xl border border-[#D4AF37]/40 bg-[#09090B]/90 px-4 py-2.5 backdrop-blur-md">
-                      <p className="font-mono text-xs font-semibold text-[#E8CA68]">
-                        36.1356° N, 115.1522° W
-                      </p>
-                      <p className="text-xs text-[#FAF7F2]">
-                        Paradise Rd &amp; Elvis Presley Blvd Corridor
-                      </p>
-                    </div>
-                    <a
-                      href={BUSINESS_INFO.links.googleMapsListing}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold text-[#09090B] uppercase shadow-lg transition hover:bg-[#E8CA68]"
-                    >
-                      <MapPin className="h-3.5 w-3.5" />
-                      <span>Open Verified Google Maps Listing</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+                  <span className="absolute top-4 left-4 rounded-full border border-[#D4AF37]/40 bg-[#09090B]/90 px-3.5 py-1 font-mono text-[11px] text-[#E8CA68] backdrop-blur-sm">
+                    {currentMode.badge}
+                  </span>
                 </div>
 
-                {/* Interactive Transit Mode Switcher */}
                 <div className="p-6 sm:p-7">
                   <p className="font-mono text-xs tracking-[0.2em] text-[#D4AF37] uppercase">
-                    Interactive Arrival &amp; Transit Guide
+                    Onsite Transit &amp; Arrival Infrastructure
                   </p>
                   <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {TRANSIT_MODES.map((mode) => {
@@ -367,23 +398,46 @@ Personal Notes: ${arrivalNote || 'None added'}`
             </div>
           </div>
 
-          {/* Nearby Landmarks Grid */}
-          <div className="mt-12 rounded-2xl border border-white/10 bg-[#111116] p-6 sm:p-8">
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[#D4AF37]" />
-              <h3 className="font-mono text-xs tracking-[0.2em] text-[#E8CA68] uppercase">
-                Verified Las Vegas Travel Times From 3000 Paradise Rd
-              </h3>
+          {/* Nearby Landmarks Grid with 1-Click Turn-by-Turn Route Links */}
+          <div className="rounded-2xl border border-white/10 bg-[#111116] p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-[#D4AF37]" />
+                <h3 className="font-mono text-xs tracking-[0.2em] text-[#E8CA68] uppercase">
+                  Verified Las Vegas Travel Times &amp; Direct Route Links
+                </h3>
+              </div>
+              <span className="text-xs text-[#A6A196]">
+                Click any landmark card to launch turn-by-turn directions to Westgate
+              </span>
             </div>
+
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {NEARBY_DISTANCES.map((d) => (
-                <div key={d.place} className="rounded-xl border border-white/10 bg-[#09090B] p-4">
-                  <p className="font-mono text-xs font-semibold text-[#E8CA68] tabular-nums">
-                    {d.distance}
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-[#FAF7F2]">{d.place}</p>
-                  <p className="mt-1 text-xs text-[#A6A196]">{d.detail}</p>
-                </div>
+                <a
+                  key={d.place}
+                  href={buildGoogleDirectionsUrl(d.originQuery, d.mode)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#09090B] p-4 transition hover:border-[#D4AF37]/50"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-mono text-xs font-semibold text-[#E8CA68] tabular-nums">
+                        {d.distance}
+                      </p>
+                      <Navigation className="h-3.5 w-3.5 text-[#D4AF37] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    </div>
+                    <p className="mt-1.5 text-sm font-semibold text-[#FAF7F2] group-hover:text-[#E8CA68]">
+                      {d.place}
+                    </p>
+                    <p className="mt-1 text-xs text-[#A6A196]">{d.detail}</p>
+                  </div>
+                  <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] tracking-wider text-[#D4AF37] uppercase">
+                    <span>Launch Route</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </span>
+                </a>
               ))}
             </div>
           </div>

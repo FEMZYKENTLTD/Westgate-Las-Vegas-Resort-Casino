@@ -4,13 +4,16 @@ import {
   Calendar,
   Check,
   Eye,
+  Images,
   Info,
   Maximize2,
   SlidersHorizontal,
   Users,
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { ACCOMMODATIONS, BUSINESS_INFO, assetUrl } from '../data/resortData'
+import { SuiteDossierModal } from '../components/SuiteDossierModal'
+import { VerifiedImage } from '../components/VerifiedImage'
+import { ACCOMMODATIONS, type AccommodationItem, BUSINESS_INFO } from '../data/resortData'
 
 interface AccommodationsPageProps {
   onOpenBooking: (roomId?: string) => void
@@ -21,6 +24,7 @@ const CATEGORIES = ['All', 'Guestrooms', 'Suites', 'Villas & Sky Villas'] as con
 export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
   const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All')
   const [sortByLargest, setSortByLargest] = useState(false)
+  const [inspectedRoom, setInspectedRoom] = useState<AccommodationItem | null>(null)
 
   const filteredRooms = useMemo(() => {
     const base =
@@ -38,18 +42,18 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
     <div>
       {/* Page Hero */}
       <section className="relative overflow-hidden border-b border-[#D4AF37]/25 bg-[#09090B] py-20 sm:py-24">
-        <div className="absolute inset-0 opacity-30">
-          <img
-            src={assetUrl('verona-sky-villa-salon.jpg')}
+        <div className="absolute inset-0 opacity-35">
+          <VerifiedImage
+            src="verona-sky-villa-salon.jpg"
             alt="Verona Sky Villa salon at Westgate Las Vegas Resort & Casino"
-            className="h-full w-full object-cover"
+            priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/85 to-[#09090B]/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/85 to-[#09090B]/55" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <p className="font-mono text-xs tracking-[0.25em] text-[#E8CA68] uppercase">
-            Accommodations · Rooms, Suites &amp; Sky Villas
+            Accommodations · {ACCOMMODATIONS.length} Verified Room, Suite &amp; Sky Villa Tiers
           </p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-bold text-[#FAF7F2] sm:text-6xl">
             Spacious Las Vegas Rooms &amp; Legendary Sky Villas
@@ -65,7 +69,11 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
       {/* Filter Bar */}
       <section className="sticky top-[68px] z-30 border-b border-white/10 bg-[#111116]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Room categories">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="tablist"
+            aria-label="Room categories"
+          >
             {CATEGORIES.map((cat) => {
               const active = activeCategory === cat
               return (
@@ -115,18 +123,25 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
               className="grid overflow-hidden rounded-2xl border border-white/12 bg-[#111116] lg:grid-cols-12"
             >
               {/* Visual Column */}
-              <div className="relative min-h-[280px] bg-[#181820] lg:col-span-5">
-                <img
-                  src={assetUrl(room.image)}
+              <div className="group relative min-h-[290px] bg-[#181820] lg:col-span-5">
+                <VerifiedImage
+                  src={room.image}
                   alt={`${room.name} at Westgate Las Vegas Resort & Casino`}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 {room.badge && (
                   <span className="absolute top-4 left-4 rounded-full border border-[#D4AF37]/40 bg-[#09090B]/90 px-3.5 py-1 font-mono text-[11px] text-[#E8CA68]">
                     {room.badge}
                   </span>
                 )}
+                <button
+                  type="button"
+                  onClick={() => setInspectedRoom(room)}
+                  className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/40 bg-[#09090B]/90 px-3 py-1.5 font-mono text-[11px] text-[#FAF7F2] backdrop-blur-sm transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
+                >
+                  <Images className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <span>{room.galleryImages.length} Verified Photos · Dossier</span>
+                </button>
               </div>
 
               {/* Specification Column */}
@@ -148,18 +163,14 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
                     </span>
                   </div>
 
-                  <h2 className="mt-2 font-serif text-3xl font-bold text-[#FAF7F2]">
-                    {room.name}
-                  </h2>
+                  <h2 className="mt-2 font-serif text-3xl font-bold text-[#FAF7F2]">{room.name}</h2>
 
                   <p className="mt-1.5 inline-flex items-center gap-2 text-xs font-medium text-[#E8CA68]">
                     <BedDouble className="h-4 w-4" />
                     <span>{room.bedding}</span>
                   </p>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#A6A196]">
-                    {room.description}
-                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#A6A196]">{room.description}</p>
 
                   <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                     {room.highlights.map((feat) => (
@@ -177,7 +188,7 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => onOpenBooking(room.id)}
@@ -187,12 +198,21 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
                       <span>Check Official Rates</span>
                     </button>
 
+                    <button
+                      type="button"
+                      onClick={() => setInspectedRoom(room)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-4 py-2.5 text-xs font-medium text-[#FAF7F2] transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
+                    >
+                      <Images className="h-3.5 w-3.5 text-[#D4AF37]" />
+                      <span>Inspect Suite Dossier</span>
+                    </button>
+
                     {room.virtualTourUrl && (
                       <a
                         href={room.virtualTourUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-4 py-2.5 text-xs font-medium text-[#FAF7F2] transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/35 px-4 py-2.5 text-xs font-medium text-[#E8CA68] transition hover:bg-[#D4AF37]/10"
                       >
                         <Eye className="h-3.5 w-3.5 text-[#D4AF37]" />
                         <span>3D Virtual Tour</span>
@@ -200,7 +220,9 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
                     )}
                   </div>
 
-                  <span className="font-mono text-[11px] text-[#A6A196]">Non-Smoking · Air-Conditioned</span>
+                  <span className="font-mono text-[11px] text-[#A6A196]">
+                    Non-Smoking · Air-Conditioned
+                  </span>
                 </div>
               </div>
             </motion.article>
@@ -222,7 +244,7 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
 
           <div className="mt-8 overflow-x-auto rounded-2xl border border-[#121216]/12 bg-white shadow-sm">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-[#121216]/12 bg-[#EFE9DC] font-mono text-xs uppercase text-[#121216]">
+              <thead className="border-b border-[#121216]/12 bg-[#EFE9DC] font-mono text-xs text-[#121216] uppercase">
                 <tr>
                   <th className="px-5 py-4">Accommodation</th>
                   <th className="px-5 py-4">Floor Area</th>
@@ -241,13 +263,22 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
                     <td className="px-5 py-4 text-xs text-[#5C574F]">{r.bedding}</td>
                     <td className="px-5 py-4 text-xs text-[#5C574F]">{r.kitchenette}</td>
                     <td className="px-5 py-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => onOpenBooking(r.id)}
-                        className="rounded-md bg-[#121216] px-3.5 py-1.5 text-xs font-semibold text-[#FAF7F2] transition hover:bg-[#9E7E21]"
-                      >
-                        Select
-                      </button>
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setInspectedRoom(r)}
+                          className="rounded-md border border-[#121216]/20 px-3 py-1.5 text-xs font-medium text-[#121216] transition hover:border-[#9E7E21]"
+                        >
+                          Dossier
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onOpenBooking(r.id)}
+                          className="rounded-md bg-[#121216] px-3.5 py-1.5 text-xs font-semibold text-[#FAF7F2] transition hover:bg-[#9E7E21]"
+                        >
+                          Select
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -265,23 +296,31 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
             </div>
             <div className="mt-5 grid gap-4 text-xs text-[#5C574F] sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-xl bg-[#F8F5EE] p-4">
-                <p className="font-mono font-semibold text-[#121216] uppercase">Check-In &amp; Out</p>
+                <p className="font-mono font-semibold text-[#121216] uppercase">
+                  Check-In &amp; Out
+                </p>
                 <p className="mt-1">Check-in: {BUSINESS_INFO.policies.checkIn}</p>
                 <p>Check-out: {BUSINESS_INFO.policies.checkOut}</p>
                 <p>Minimum Check-In Age: {BUSINESS_INFO.policies.minCheckInAge}</p>
               </div>
               <div className="rounded-xl bg-[#F8F5EE] p-4">
-                <p className="font-mono font-semibold text-[#121216] uppercase">Resort Fee &amp; Deposit</p>
+                <p className="font-mono font-semibold text-[#121216] uppercase">
+                  Resort Fee &amp; Deposit
+                </p>
                 <p className="mt-1">Resort Fee: {BUSINESS_INFO.policies.resortFee}</p>
                 <p>Incidental Deposit: {BUSINESS_INFO.policies.deposit}</p>
               </div>
               <div className="rounded-xl bg-[#F8F5EE] p-4">
-                <p className="font-mono font-semibold text-[#121216] uppercase">Extra Beds &amp; Wi-Fi</p>
+                <p className="font-mono font-semibold text-[#121216] uppercase">
+                  Extra Beds &amp; Wi-Fi
+                </p>
                 <p className="mt-1">Rollaway / Extra Bed: {BUSINESS_INFO.policies.rollawayBed}</p>
                 <p>{BUSINESS_INFO.policies.wifi}</p>
               </div>
               <div className="rounded-xl bg-[#F8F5EE] p-4">
-                <p className="font-mono font-semibold text-[#121216] uppercase">Pets &amp; Smoking</p>
+                <p className="font-mono font-semibold text-[#121216] uppercase">
+                  Pets &amp; Smoking
+                </p>
                 <p className="mt-1">{BUSINESS_INFO.policies.petPolicy}</p>
                 <p>{BUSINESS_INFO.policies.smokingPolicy}</p>
               </div>
@@ -289,6 +328,12 @@ export function AccommodationsPage({ onOpenBooking }: AccommodationsPageProps) {
           </div>
         </div>
       </section>
+
+      <SuiteDossierModal
+        room={inspectedRoom}
+        onClose={() => setInspectedRoom(null)}
+        onReserve={(id) => onOpenBooking(id)}
+      />
     </div>
   )
 }

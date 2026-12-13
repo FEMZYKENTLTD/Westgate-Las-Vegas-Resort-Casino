@@ -1,4 +1,15 @@
-import { Clock, ExternalLink, FileText, MapPin, Phone, ShieldAlert, Star, Train } from 'lucide-react'
+import {
+  Clock,
+  Compass,
+  ExternalLink,
+  FileText,
+  MapPin,
+  Navigation,
+  Phone,
+  ShieldAlert,
+  Star,
+  Train,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BUSINESS_INFO } from '../data/resortData'
 
@@ -8,13 +19,13 @@ interface FooterProps {
 
 export function Footer({ onOpenBooking }: FooterProps) {
   return (
-    <footer className="border-t border-[#D4AF37]/25 bg-[#060608] text-[#FAF7F2]">
+    <footer className="border-t border-[#D4AF37]/25 bg-[#060608] pb-20 text-[#FAF7F2] lg:pb-0">
       {/* Pre-Footer Marquee CTA Strip */}
       <div className="border-b border-white/10 bg-[#111116]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center">
           <div>
             <p className="font-mono text-xs tracking-[0.22em] text-[#D4AF37] uppercase">
-              Adjacent to LVCC · One Block from the Strip
+              3000 Paradise Rd · Adjacent to LVCC · One Block from the Strip
             </p>
             <h2 className="mt-1.5 text-3xl font-semibold text-[#FAF7F2] sm:text-4xl">
               Legendary. Vegas. Fun. — Ready When You Are.
@@ -28,6 +39,15 @@ export function Footer({ onOpenBooking }: FooterProps) {
             >
               Check Official Rates
             </button>
+            <a
+              href={BUSINESS_INFO.links.googleMapsDirections}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/40 bg-[#09090B] px-5 py-3 text-sm font-medium text-[#E8CA68] transition hover:bg-[#D4AF37]/10"
+            >
+              <Navigation className="h-4 w-4 text-[#D4AF37]" />
+              <span>Get Directions</span>
+            </a>
             <a
               href={BUSINESS_INFO.phone.href}
               className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#09090B] px-5 py-3 text-sm font-medium text-[#FAF7F2] transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
@@ -55,10 +75,16 @@ export function Footer({ onOpenBooking }: FooterProps) {
             <p className="text-sm leading-relaxed text-[#A6A196]">
               {BUSINESS_INFO.summaryDescription}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-[#FAF7F2]">
-              <Star className="h-3.5 w-3.5 fill-[#D4AF37] text-[#D4AF37]" />
-              <span className="font-mono font-semibold tabular-nums">4.1 / 5</span>
-              <span className="text-[#A6A196]">· 30,699 Google Reviews · 4-Star Hotel</span>
+            <div className="flex flex-wrap gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-[#FAF7F2]">
+                <Star className="h-3.5 w-3.5 fill-[#D4AF37] text-[#D4AF37]" />
+                <span className="font-mono font-semibold tabular-nums">4.1 / 5</span>
+                <span className="text-[#A6A196]">· 30,699 Google Reviews</span>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-[#FAF7F2]">
+                <span className="font-mono font-semibold text-[#E8CA68] tabular-nums">4.2 / 5</span>
+                <span className="text-[#A6A196]">· 11,237 Tripadvisor</span>
+              </div>
             </div>
           </div>
 
@@ -105,7 +131,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
               </li>
               <li>
                 <Link to="/contact" className="transition hover:text-[#FAF7F2]">
-                  Location &amp; Transit
+                  Location &amp; Directions
                 </Link>
               </li>
             </ul>
@@ -152,13 +178,24 @@ export function Footer({ onOpenBooking }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={BUSINESS_INFO.links.officialRewards}
+                  href={BUSINESS_INFO.links.googleMapsDirections}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 transition hover:text-[#FAF7F2]"
                 >
-                  <span>WOW Casino Rewards Program</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <Navigation className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <span>Google Maps Turn-by-Turn</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS_INFO.links.appleMapsDirections}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition hover:text-[#FAF7F2]"
+                >
+                  <Compass className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <span>Apple Maps Turn-by-Turn</span>
                 </a>
               </li>
               <li>
@@ -203,7 +240,8 @@ export function Footer({ onOpenBooking }: FooterProps) {
               <div>
                 <p className="text-[#FAF7F2]">24-Hour Front Desk &amp; Casino</p>
                 <p className="text-xs">
-                  Check-in {BUSINESS_INFO.policies.checkIn} · Check-out {BUSINESS_INFO.policies.checkOut}
+                  Check-in {BUSINESS_INFO.policies.checkIn} · Check-out{' '}
+                  {BUSINESS_INFO.policies.checkOut}
                 </p>
               </div>
             </div>
@@ -226,9 +264,12 @@ export function Footer({ onOpenBooking }: FooterProps) {
                   Independent Commercial Website Proposal — KERIFEM DIGITAL VENTURES
                 </p>
                 <p className="mt-1">
-                  This website is an independent proposed digital experience designed and engineered by{' '}
-                  <span className="font-medium text-[#E8CA68]">KERIFEM DIGITAL VENTURES</span> using strictly verified public listing information for{' '}
-                  <span className="text-[#FAF7F2]">Westgate Las Vegas Resort &amp; Casino</span>. It has not yet been commissioned, endorsed, or approved by Westgate Resorts, Ltd. All trademarks and property names belong to their respective owners.
+                  This website is an independent proposed digital experience designed and engineered
+                  by <span className="font-medium text-[#E8CA68]">KERIFEM DIGITAL VENTURES</span>{' '}
+                  using strictly verified public listing information for{' '}
+                  <span className="text-[#FAF7F2]">Westgate Las Vegas Resort &amp; Casino</span>. It
+                  has not yet been commissioned, endorsed, or approved by Westgate Resorts, Ltd. All
+                  trademarks and property names belong to their respective owners.
                 </p>
               </div>
             </div>
@@ -237,7 +278,9 @@ export function Footer({ onOpenBooking }: FooterProps) {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#A6A196] sm:flex-row">
           <p>
-            Proposed Digital Solution by <strong className="text-[#FAF7F2]">KERIFEM DIGITAL VENTURES</strong> · Verified Source: Google Maps &amp; Westgate Las Vegas
+            Proposed Digital Solution by{' '}
+            <strong className="text-[#FAF7F2]">KERIFEM DIGITAL VENTURES</strong> · Verified Source:
+            Google Maps &amp; Westgate Las Vegas
           </p>
           <p className="font-mono tabular-nums">
             {BUSINESS_INFO.coordinates.display} · Must be 21+ to gamble. Please play responsibly.

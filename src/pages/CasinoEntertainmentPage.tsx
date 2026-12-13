@@ -1,6 +1,7 @@
-import { Award, Dices, ExternalLink, Music, ShieldCheck, Ticket, Trophy } from 'lucide-react'
+import { Award, Dices, ExternalLink, MapPin, Music, ShieldCheck, Ticket, Trophy } from 'lucide-react'
 import { useState } from 'react'
-import { BUSINESS_INFO, ENTERTAINMENT_LINEUP, assetUrl } from '../data/resortData'
+import { VerifiedImage } from '../components/VerifiedImage'
+import { BUSINESS_INFO, ENTERTAINMENT_LINEUP } from '../data/resortData'
 
 const CASINO_PILLARS = [
   {
@@ -50,19 +51,19 @@ export function CasinoEntertainmentPage() {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[#D4AF37]/25 bg-[#09090B] py-20 sm:py-24">
-        <div className="absolute inset-0 opacity-35">
-          <img
-            src={assetUrl('superbook-video-wall.jpg')}
+        <div className="absolute inset-0 opacity-38">
+          <VerifiedImage
+            src="superbook-video-wall.jpg"
             alt="Westgate Las Vegas SuperBook video wall"
-            className="h-full w-full object-cover"
+            priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/80 to-[#09090B]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/80 to-[#09090B]/50" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#09090B]/80 px-3.5 py-1 text-xs text-[#E8CA68]">
             <Dices className="h-3.5 w-3.5" />
-            <span>95,000 Sq. Ft. Casino · Iconic Showroom Legacy</span>
+            <span>95,000 Sq. Ft. Casino · International Theater &amp; Cabaret</span>
           </div>
           <h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold text-[#FAF7F2] sm:text-6xl">
             High-Stakes Action, The Iconic SuperBook® &amp; Legendary Stage Performers
@@ -79,11 +80,10 @@ export function CasinoEntertainmentPage() {
       <section className="bg-[#111116] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-[#D4AF37]/30">
-              <img
-                src={assetUrl('superbook-video-wall.jpg')}
+            <div className="lg:col-span-7 aspect-[16/9] overflow-hidden rounded-2xl border border-[#D4AF37]/30">
+              <VerifiedImage
+                src="superbook-video-wall.jpg"
                 alt="Inside Westgate Las Vegas SuperBook"
-                className="w-full object-cover"
               />
             </div>
             <div className="lg:col-span-5 space-y-5">
@@ -159,23 +159,23 @@ export function CasinoEntertainmentPage() {
           {/* Gaming Floor Visual Duo */}
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#09090B]">
-              <img
-                src={assetUrl('casino-table-games.jpg')}
-                alt="Westgate Las Vegas table games felt"
-                loading="lazy"
-                className="aspect-[16/9] w-full object-cover"
-              />
+              <div className="aspect-[16/9] w-full">
+                <VerifiedImage
+                  src="casino-table-games.jpg"
+                  alt="Westgate Las Vegas table games felt"
+                />
+              </div>
               <figcaption className="px-5 py-3 text-xs text-[#A6A196]">
                 Classic table gaming across Westgate Las Vegas Resort &amp; Casino.
               </figcaption>
             </figure>
             <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#09090B]">
-              <img
-                src={assetUrl('casino-slots-floor.jpg')}
-                alt="Slot machines at Westgate Las Vegas Casino"
-                loading="lazy"
-                className="aspect-[16/9] w-full object-cover"
-              />
+              <div className="aspect-[16/9] w-full">
+                <VerifiedImage
+                  src="casino-slots-floor.jpg"
+                  alt="Slot machines at Westgate Las Vegas Casino"
+                />
+              </div>
               <figcaption className="px-5 py-3 text-xs text-[#A6A196]">
                 Modern curved-screen slot banks and WOW Casino Rewards play.
               </figcaption>
@@ -184,7 +184,7 @@ export function CasinoEntertainmentPage() {
         </div>
       </section>
 
-      {/* Warm Alabaster Section: Live Entertainment Lineup */}
+      {/* Warm Alabaster Section: Live Entertainment Lineup (Every Card Illustrated) */}
       <section className="bg-[#F8F5EE] py-20 text-[#121216] sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -225,23 +225,37 @@ export function CasinoEntertainmentPage() {
             {visibleShows.map((show) => (
               <article
                 key={show.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#121216]/12 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#121216]/12 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE9DC] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#9E7E21] uppercase">
-                    <Award className="h-3 w-3" />
-                    {show.category}
-                  </span>
-                  <h3 className="mt-3 font-serif text-2xl font-bold text-[#121216]">
-                    {show.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-[#9E7E21]">{show.subtitle}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5C574F]">
-                    {show.description}
-                  </p>
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#121216]">
+                    <VerifiedImage
+                      src={show.image}
+                      alt={`${show.title} at Westgate Las Vegas Resort & Casino`}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#09090B]/88 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#E8CA68] uppercase backdrop-blur-sm">
+                      <Award className="h-3 w-3 text-[#D4AF37]" />
+                      {show.category}
+                    </span>
+                  </div>
+
+                  <div className="p-6">
+                    <p className="inline-flex items-center gap-1 font-mono text-[11px] text-[#5C574F]">
+                      <MapPin className="h-3 w-3 text-[#9E7E21]" />
+                      <span>{show.venueNote}</span>
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-2xl font-bold text-[#121216]">
+                      {show.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-[#9E7E21]">{show.subtitle}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#5C574F]">
+                      {show.description}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 border-t border-[#121216]/10 pt-4">
+                <div className="border-t border-[#121216]/10 bg-[#FAF8F3] px-6 py-4">
                   <a
                     href={show.url}
                     target="_blank"

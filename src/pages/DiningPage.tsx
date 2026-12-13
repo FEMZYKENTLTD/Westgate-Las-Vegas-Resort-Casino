@@ -1,6 +1,7 @@
-import { Clock, ExternalLink, MapPin, Search, UtensilsCrossed } from 'lucide-react'
+import { Clock, ExternalLink, MapPin, Phone, Search, UtensilsCrossed } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { BUSINESS_INFO, DINING_VENUES, assetUrl } from '../data/resortData'
+import { VerifiedImage } from '../components/VerifiedImage'
+import { BUSINESS_INFO, DINING_VENUES } from '../data/resortData'
 
 const DINING_TABS = ['All', 'Fine Dining', 'Lounges & Bars', 'Casual & 24-Hour'] as const
 
@@ -27,13 +28,13 @@ export function DiningPage() {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[#D4AF37]/25 bg-[#09090B] py-20 sm:py-24">
-        <div className="absolute inset-0 opacity-35">
-          <img
-            src={assetUrl('dining-edge-steakhouse.jpg')}
+        <div className="absolute inset-0 opacity-38">
+          <VerifiedImage
+            src="dining-edge-steakhouse.jpg"
             alt="Edge Steakhouse prime steak presentation at Westgate Las Vegas"
-            className="h-full w-full object-cover"
+            priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/80 to-[#09090B]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/80 to-[#09090B]/50" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
@@ -56,31 +57,40 @@ export function DiningPage() {
       <section className="sticky top-[68px] z-30 border-b border-white/10 bg-[#111116]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Dining categories">
-            {DINING_TABS.map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={activeTab === tab}
-                onClick={() => setActiveTab(tab)}
-                className={`rounded-full px-4 py-2 text-xs font-medium transition ${
-                  activeTab === tab
-                    ? 'bg-[#D4AF37] font-semibold text-[#09090B]'
-                    : 'border border-white/15 bg-[#09090B] text-[#FAF7F2]/80 hover:border-[#D4AF37]/50'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+            {DINING_TABS.map((tab) => {
+              const count =
+                tab === 'All'
+                  ? DINING_VENUES.length
+                  : DINING_VENUES.filter((d) => d.category === tab).length
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`rounded-full px-4 py-2 text-xs font-medium transition ${
+                    activeTab === tab
+                      ? 'bg-[#D4AF37] font-semibold text-[#09090B]'
+                      : 'border border-white/15 bg-[#09090B] text-[#FAF7F2]/80 hover:border-[#D4AF37]/50'
+                  }`}
+                >
+                  {tab}{' '}
+                  <span className="ml-1 font-mono text-[10px] opacity-80 tabular-nums">
+                    ({count})
+                  </span>
+                </button>
+              )
+            })}
           </div>
 
-          <div className="relative w-full sm:w-64">
+          <div className="relative w-full sm:w-68">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#A6A196]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search steak, sushi, coffee..."
+              placeholder="Search steak, sushi, pizza, coffee..."
               aria-label="Search restaurants and bars"
               className="w-full rounded-lg border border-white/15 bg-[#09090B] py-2 pr-3 pl-9 text-xs text-[#FAF7F2] placeholder:text-[#A6A196] focus:border-[#D4AF37] focus:outline-none"
             />
@@ -88,7 +98,7 @@ export function DiningPage() {
         </div>
       </section>
 
-      {/* Venues Grid */}
+      {/* Venues Grid (100% Illustrated) */}
       <section className="bg-[#09090B] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           {filteredVenues.length === 0 ? (
@@ -113,38 +123,33 @@ export function DiningPage() {
               {filteredVenues.map((venue) => (
                 <article
                   key={venue.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#111116] transition hover:border-[#D4AF37]/45"
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#111116] transition hover:border-[#D4AF37]/45"
                 >
                   <div>
-                    {venue.image && (
-                      <div className="relative aspect-[16/10] overflow-hidden bg-[#181820]">
-                        <img
-                          src={assetUrl(venue.image)}
-                          alt={`${venue.name} at Westgate Las Vegas`}
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
-                        {venue.rating && (
-                          <span className="absolute top-3 left-3 rounded-full bg-[#09090B]/90 px-3 py-1 font-mono text-[11px] text-[#E8CA68]">
-                            {venue.rating}
-                          </span>
-                        )}
-                      </div>
-                    )}
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#181820]">
+                      <VerifiedImage
+                        src={venue.image}
+                        alt={`${venue.name} at Westgate Las Vegas Resort & Casino`}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      {venue.rating && (
+                        <span className="absolute top-3 left-3 rounded-full bg-[#09090B]/90 px-3 py-1 font-mono text-[11px] text-[#E8CA68] backdrop-blur-sm">
+                          {venue.rating}
+                        </span>
+                      )}
+                      {venue.priceLevel && (
+                        <span className="absolute top-3 right-3 rounded-md bg-[#09090B]/88 px-2.5 py-1 font-mono text-[11px] text-[#FAF7F2]">
+                          {venue.priceLevel}
+                        </span>
+                      )}
+                    </div>
 
                     <div className="p-6">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10px] tracking-widest text-[#D4AF37] uppercase">
-                          {venue.category} · {venue.cuisine}
-                        </span>
-                        {venue.priceLevel && (
-                          <span className="font-mono text-xs text-[#A6A196]">
-                            {venue.priceLevel}
-                          </span>
-                        )}
-                      </div>
+                      <span className="font-mono text-[10px] tracking-widest text-[#D4AF37] uppercase">
+                        {venue.category} · {venue.cuisine}
+                      </span>
 
-                      <h2 className="mt-2 font-serif text-2xl font-bold text-[#FAF7F2]">
+                      <h2 className="mt-1.5 font-serif text-2xl font-bold text-[#FAF7F2]">
                         {venue.name}
                       </h2>
 
@@ -198,8 +203,8 @@ export function DiningPage() {
                   Planning a Group Dinner or Convention Reception?
                 </h3>
                 <p className="mt-2 text-sm text-[#A6A196]">
-                  All 5 fine dining restaurants open at 5:00 PM (Benihana opens at 4:45 PM), while
-                  Viva Coffee &amp; Espresso operates 24 hours daily. Call the resort desk at{' '}
+                  Signature fine dining restaurants open at 5:00 PM (Benihana opens at 4:45 PM),
+                  while Viva Coffee &amp; Espresso operates 24 hours daily. Call the resort desk at{' '}
                   {BUSINESS_INFO.phone.display} or visit the official Westgate Dining portal for
                   live reservations and catering menus.
                 </p>
@@ -213,6 +218,13 @@ export function DiningPage() {
                 >
                   <span>Official Dining Portal</span>
                   <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={BUSINESS_INFO.phone.href}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 font-mono text-xs text-[#FAF7F2] tabular-nums transition hover:border-[#D4AF37]"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <span>{BUSINESS_INFO.phone.display}</span>
                 </a>
               </div>
             </div>

@@ -1,5 +1,15 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Calendar, ExternalLink, MapPin, Menu, Phone, Star, Train, X } from 'lucide-react'
+import {
+  Calendar,
+  ExternalLink,
+  MapPin,
+  Menu,
+  Navigation,
+  Phone,
+  Star,
+  Train,
+  X,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { BUSINESS_INFO } from '../data/resortData'
@@ -16,15 +26,23 @@ const NAV_ITEMS = [
   { to: '/amenities', label: 'Amenities' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/faq', label: 'FAQ' },
-  { to: '/contact', label: 'Location & Contact' },
+  { to: '/contact', label: 'Location & Directions' },
 ]
 
 export function Navbar({ onOpenBooking }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24)
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight
+      if (docHeight > 0) {
+        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)))
+      }
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -40,10 +58,18 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full">
+      {/* Scroll Progress Champagne Hairline */}
+      <div className="h-[2px] w-full bg-[#09090B]">
+        <div
+          className="h-full bg-gradient-to-r from-[#9E7E21] via-[#D4AF37] to-[#E8CA68] transition-[width] duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       {/* Top Verified Utility Bar */}
       <div className="hidden border-b border-white/10 bg-[#050507] text-[11px] text-[#A6A196] lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <a
               href={BUSINESS_INFO.links.googleMapsListing}
               target="_blank"
@@ -55,9 +81,19 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
               <ExternalLink className="h-3 w-3 opacity-70" />
             </a>
             <span className="text-white/20">|</span>
+            <a
+              href={BUSINESS_INFO.links.googleMapsDirections}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#E8CA68] transition hover:text-[#FAF7F2]"
+            >
+              <Navigation className="h-3 w-3 text-[#D4AF37]" />
+              <span>Get Turn-by-Turn Directions</span>
+            </a>
+            <span className="text-white/20">|</span>
             <span className="inline-flex items-center gap-1.5">
               <Train className="h-3.5 w-3.5 text-[#D4AF37]" />
-              <span>Onsite Las Vegas Monorail &amp; Vegas Loop Stations</span>
+              <span>Onsite Monorail &amp; Vegas Loop</span>
             </span>
           </div>
 
@@ -83,13 +119,17 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       <div
         className={`border-b transition-all duration-300 ${
           scrolled
-            ? 'border-[#D4AF37]/25 bg-[#09090B]/95 shadow-2xl backdrop-blur-md'
-            : 'border-white/10 bg-[#09090B]/88 backdrop-blur-md'
+            ? 'border-[#D4AF37]/30 bg-[#09090B]/95 shadow-2xl backdrop-blur-md'
+            : 'border-white/10 bg-[#09090B]/90 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           {/* Brand Crest */}
-          <Link to="/" className="group flex items-center gap-3 shrink-0" aria-label="Westgate Las Vegas Resort & Casino Home">
+          <Link
+            to="/"
+            className="group flex shrink-0 items-center gap-3"
+            aria-label="Westgate Las Vegas Resort & Casino Home"
+          >
             <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D4AF37]/45 bg-[#111116] transition group-hover:border-[#E8CA68]">
               <svg viewBox="0 0 40 40" className="h-6 w-6" fill="none" aria-hidden="true">
                 <path d="M20 4L25 14H15L20 4Z" fill="#E8CA68" />
@@ -142,7 +182,17 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <a
+              href={BUSINESS_INFO.links.googleMapsDirections}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get turn-by-turn directions to Westgate Las Vegas"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-[#E8CA68] transition hover:border-[#D4AF37] lg:hidden"
+            >
+              <Navigation className="h-4 w-4" />
+            </a>
+
             <a
               href={BUSINESS_INFO.phone.href}
               aria-label={`Call front desk ${BUSINESS_INFO.phone.display}`}
@@ -218,7 +268,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#09090B] px-4 py-3 text-sm font-medium text-[#FAF7F2] hover:border-[#D4AF37]"
                 >
-                  <MapPin className="h-4 w-4 text-[#D4AF37]" />
+                  <Navigation className="h-4 w-4 text-[#D4AF37]" />
                   <span>Directions · 3000 Paradise Rd</span>
                 </a>
               </div>

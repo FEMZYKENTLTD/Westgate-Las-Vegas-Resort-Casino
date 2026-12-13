@@ -2,6 +2,7 @@ import { Suspense, lazy, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { BookingModal } from './components/BookingModal'
 import { Footer } from './components/Footer'
+import { MobileQuickDock } from './components/MobileQuickDock'
 import { Navbar } from './components/Navbar'
 import { ScrollToTop } from './components/ScrollToTop'
 import { HomePage } from './pages/HomePage'
@@ -37,7 +38,7 @@ function NotFoundPage() {
       </h1>
       <p className="mt-3 max-w-md text-sm text-[#A6A196]">
         The page you requested could not be found. Explore our verified resort overview,
-        accommodations, casino, or dining directory below.
+        accommodations, casino, or directions hub below.
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         <Link
@@ -47,10 +48,10 @@ function NotFoundPage() {
           Resort Overview
         </Link>
         <Link
-          to="/accommodations"
+          to="/contact"
           className="rounded-lg border border-white/20 px-5 py-2.5 text-xs font-medium text-[#FAF7F2] transition hover:border-[#D4AF37]"
         >
-          View Accommodations
+          Location &amp; Directions
         </Link>
       </div>
     </section>
@@ -105,6 +106,8 @@ export function App() {
         </main>
 
         <Footer onOpenBooking={() => handleOpenBooking()} />
+
+        <MobileQuickDock onOpenBooking={() => handleOpenBooking()} />
 
         <BookingModal
           key={bookingRoomId || 'default-booking'}

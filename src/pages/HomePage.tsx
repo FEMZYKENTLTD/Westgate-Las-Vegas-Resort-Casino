@@ -3,8 +3,10 @@ import {
   ArrowRight,
   Building2,
   Calendar,
+  Compass,
   ExternalLink,
-  MapPin,
+  Eye,
+  Navigation,
   Phone,
   Sparkles,
   Star,
@@ -14,13 +16,17 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { SuiteDossierModal } from '../components/SuiteDossierModal'
+import { VerifiedImage } from '../components/VerifiedImage'
 import {
   ACCOMMODATIONS,
+  type AccommodationItem,
   BUSINESS_INFO,
   DINING_VENUES,
   ENTERTAINMENT_LINEUP,
   NEARBY_DISTANCES,
-  assetUrl,
+  VERIFIED_RATINGS_LEDGER,
+  buildGoogleDirectionsUrl,
 } from '../data/resortData'
 
 interface HomePageProps {
@@ -29,12 +35,13 @@ interface HomePageProps {
 
 export function HomePage({ onOpenBooking }: HomePageProps) {
   const [quickRoomId, setQuickRoomId] = useState('luxe-king-room')
+  const [inspectedRoom, setInspectedRoom] = useState<AccommodationItem | null>(null)
 
   const featuredRooms = [
     ACCOMMODATIONS[0], // Luxe King
-    ACCOMMODATIONS[1], // Signature Double Double
-    ACCOMMODATIONS[5], // One-Bedroom Villa
-    ACCOMMODATIONS[6], // Verona Sky Villa
+    ACCOMMODATIONS[4], // Family Suite (700 sq ft w/ Pac-Man arcade)
+    ACCOMMODATIONS[6], // Elvis Presley Villa & Specialty Suites
+    ACCOMMODATIONS[7], // Verona Sky Villa (15,400 sq ft)
   ]
 
   const featuredDining = DINING_VENUES.slice(0, 3)
@@ -42,16 +49,15 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
   return (
     <div>
       {/* HERO SECTION */}
-      <section className="relative min-h-[88vh] flex items-end overflow-hidden border-b border-[#D4AF37]/25">
+      <section className="relative flex min-h-[88vh] items-end overflow-hidden border-b border-[#D4AF37]/25">
         <div className="absolute inset-0">
-          <img
-            src={assetUrl('hero-exterior-monorail.jpg')}
+          <VerifiedImage
+            src="hero-exterior-monorail.jpg"
             alt="Westgate Las Vegas Resort & Casino golden marquee and onsite Las Vegas Monorail at dusk"
-            className="h-full w-full object-cover object-center"
-            fetchPriority="high"
+            priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/72 to-[#09090B]/35" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/90 via-[#09090B]/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/72 to-[#09090B]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/92 via-[#09090B]/48 to-transparent" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-14 sm:px-6 lg:pb-20">
@@ -68,7 +74,9 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 4.1 / 5
               </span>
               <span className="text-white/30">·</span>
-              <span className="text-[#FAF7F2]">30,699 Verified Google Reviews</span>
+              <span className="text-[#FAF7F2]">30,699 Google Reviews</span>
+              <span className="text-white/30">·</span>
+              <span className="font-mono text-[#E8CA68] tabular-nums">4.2 Tripadvisor</span>
               <span className="text-white/30">·</span>
               <span className="font-mono text-[11px] tracking-wider text-[#D4AF37] uppercase">
                 4-Star Hotel
@@ -81,7 +89,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
 
             <h1 className="mt-2.5 font-serif text-5xl leading-[1.03] font-bold tracking-tight text-[#FAF7F2] sm:text-6xl lg:text-7xl">
               Westgate Las Vegas{' '}
-              <span className="italic font-medium text-[#E8CA68]">Resort &amp; Casino</span>
+              <span className="font-medium text-[#E8CA68] italic">Resort &amp; Casino</span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#FAF7F2]/85 sm:text-lg">
@@ -92,7 +100,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
               palatial Sky Villas, Barry Manilow, Edge Steakhouse, and Benihana.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onOpenBooking()}
@@ -104,17 +112,27 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
 
               <Link
                 to="/accommodations"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#09090B]/70 px-6 py-3.5 text-sm font-medium text-[#FAF7F2] backdrop-blur-sm transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#09090B]/70 px-5 py-3.5 text-sm font-medium text-[#FAF7F2] backdrop-blur-sm transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
               >
                 <span>Explore Rooms &amp; Villas</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
 
               <a
-                href={BUSINESS_INFO.phone.href}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/50 px-5 py-3.5 font-mono text-sm text-[#E8CA68] tabular-nums backdrop-blur-sm transition hover:border-[#D4AF37]"
+                href={BUSINESS_INFO.links.googleMapsDirections}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/40 bg-black/55 px-5 py-3.5 text-sm font-medium text-[#E8CA68] backdrop-blur-sm transition hover:bg-[#D4AF37]/15"
               >
-                <Phone className="h-4 w-4" />
+                <Navigation className="h-4 w-4 text-[#D4AF37]" />
+                <span>Directions</span>
+              </a>
+
+              <a
+                href={BUSINESS_INFO.phone.href}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/50 px-5 py-3.5 font-mono text-sm text-[#FAF7F2] tabular-nums backdrop-blur-sm transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
+              >
+                <Phone className="h-4 w-4 text-[#D4AF37]" />
                 <span>{BUSINESS_INFO.phone.display}</span>
               </a>
             </div>
@@ -215,15 +233,15 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 Some of the Most Spacious Rooms &amp; Sky Villas in Las Vegas
               </h2>
               <p className="mt-3 text-base text-[#5C574F]">
-                From newly renovated Luxe King guestrooms and Florentine marble Signature Rooms to
-                multi-bedroom villas and the 15,400 sq. ft. Verona Sky Villa overlooking the Strip.
+                From newly renovated Luxe King guestrooms and 700 sq. ft. Family Suites with table
+                arcades to historic Elvis Presley &amp; Verona Sky Villas overlooking the Strip.
               </p>
             </div>
             <Link
               to="/accommodations"
               className="inline-flex items-center gap-2 self-start rounded-lg border border-[#121216]/20 bg-white px-5 py-3 text-xs font-semibold tracking-wider text-[#121216] uppercase transition hover:border-[#9E7E21] hover:text-[#9E7E21]"
             >
-              <span>Compare All 7 Room Tiers</span>
+              <span>Compare All {ACCOMMODATIONS.length} Room Tiers</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -235,10 +253,9 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#121216]/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#181820]">
-                  <img
-                    src={assetUrl(room.image)}
+                  <VerifiedImage
+                    src={room.image}
                     alt={`${room.name} at Westgate Las Vegas Resort & Casino`}
-                    loading="lazy"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   {room.badge && (
@@ -265,8 +282,16 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#121216]/10 pt-4">
-                    <span className="text-xs font-medium text-[#121216]">{room.bedding}</span>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#121216]/10 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setInspectedRoom(room)}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#121216]/15 px-3 py-1.5 text-xs font-semibold text-[#121216] transition hover:border-[#9E7E21] hover:text-[#9E7E21]"
+                    >
+                      <Eye className="h-3.5 w-3.5 text-[#9E7E21]" />
+                      <span>Suite Dossier</span>
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => onOpenBooking(room.id)}
@@ -292,7 +317,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 <Trophy className="h-3.5 w-3.5" />
                 <span>Home of the SuperContest® &amp; WOW Casino Rewards</span>
               </div>
-              <h2 className="font-serif text-4xl font-bold leading-tight text-[#FAF7F2] sm:text-5xl">
+              <h2 className="font-serif text-4xl leading-tight font-bold text-[#FAF7F2] sm:text-5xl">
                 95,000 Sq. Ft. of Gaming &amp; the World’s Largest Race &amp; Sports SuperBook®
               </h2>
               <p className="text-base leading-relaxed text-[#A6A196]">
@@ -307,8 +332,8 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                     Manilow: Las Vegas
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-[#A6A196]">
-                    Exclusive headliner residency by legendary showman Barry Manilow on the historic
-                    Westgate stage.
+                    Exclusive headliner residency by legendary showman Barry Manilow at Westgate’s
+                    International Theater.
                   </p>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#111116] p-4">
@@ -343,63 +368,66 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
             </div>
 
             <div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2 overflow-hidden rounded-2xl border border-[#D4AF37]/30">
-                <img
-                  src={assetUrl('superbook-video-wall.jpg')}
+              <div className="sm:col-span-2 aspect-[16/9] overflow-hidden rounded-2xl border border-[#D4AF37]/30">
+                <VerifiedImage
+                  src="superbook-video-wall.jpg"
                   alt="Westgate Las Vegas SuperBook panoramic sports wagering video wall"
-                  loading="lazy"
-                  className="aspect-[16/9] w-full object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-2xl border border-white/10">
-                <img
-                  src={assetUrl('casino-table-games.jpg')}
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
+                <VerifiedImage
+                  src="casino-table-games.jpg"
                   alt="Westgate Las Vegas Resort and Casino table games felt"
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-2xl border border-white/10">
-                <img
-                  src={assetUrl('casino-slots-floor.jpg')}
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
+                <VerifiedImage
+                  src="casino-slots-floor.jpg"
                   alt="Guests celebrating at slot machines inside Westgate Las Vegas Casino"
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
                 />
               </div>
             </div>
           </div>
 
-          {/* Live Entertainment Strip */}
+          {/* Live Entertainment Strip — With Authentic Show Photography */}
           <div className="mt-16 border-t border-white/10 pt-12">
             <div className="flex items-center justify-between gap-4">
               <h3 className="font-mono text-xs tracking-[0.22em] text-[#D4AF37] uppercase">
-                Featured Westgate Entertainment &amp; Experiences
+                Featured Westgate Stage Headliners &amp; Productions
               </h3>
               <Link
                 to="/casino-entertainment"
                 className="text-xs font-medium text-[#E8CA68] hover:underline"
               >
-                View All Shows →
+                View All 6 Shows →
               </Link>
             </div>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {ENTERTAINMENT_LINEUP.slice(0, 3).map((show) => (
-                <div
+                <article
                   key={show.id}
-                  className="rounded-xl border border-white/10 bg-[#111116] p-5 transition hover:border-[#D4AF37]/45"
+                  className="group overflow-hidden rounded-2xl border border-white/10 bg-[#111116] transition hover:border-[#D4AF37]/45"
                 >
-                  <span className="font-mono text-[10px] tracking-widest text-[#D4AF37] uppercase">
-                    {show.category}
-                  </span>
-                  <h4 className="mt-1 font-serif text-2xl font-semibold text-[#FAF7F2]">
-                    {show.title}
-                  </h4>
-                  <p className="text-xs text-[#E8CA68]">{show.subtitle}</p>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#A6A196]">
-                    {show.description}
-                  </p>
-                </div>
+                  <div className="aspect-[16/9] overflow-hidden">
+                    <VerifiedImage
+                      src={show.image}
+                      alt={`${show.title} at Westgate Las Vegas`}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <span className="font-mono text-[10px] tracking-widest text-[#D4AF37] uppercase">
+                      {show.category} · {show.venueNote}
+                    </span>
+                    <h4 className="mt-1 font-serif text-2xl font-semibold text-[#FAF7F2]">
+                      {show.title}
+                    </h4>
+                    <p className="text-xs text-[#E8CA68]">{show.subtitle}</p>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#A6A196]">
+                      {show.description}
+                    </p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
@@ -411,7 +439,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] text-[#D4AF37] uppercase">
+              <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#D4AF37] uppercase">
                 <Utensils className="h-3.5 w-3.5" />
                 <span>13 Restaurants · 6 Bars · 24-Hour Espresso</span>
               </div>
@@ -440,10 +468,9 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#09090B] transition hover:border-[#D4AF37]/45"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <img
-                    src={assetUrl(venue.image || 'dining-edge-steakhouse.jpg')}
+                  <VerifiedImage
+                    src={venue.image}
                     alt={`${venue.name} at Westgate Las Vegas Resort & Casino`}
-                    loading="lazy"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   {venue.rating && (
@@ -478,6 +505,54 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         </div>
       </section>
 
+      {/* VERIFIED GUEST RATINGS & REPUTATION BENCHMARK LEDGER */}
+      <section className="border-y border-white/10 bg-[#09090B] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-xs tracking-[0.22em] text-[#D4AF37] uppercase">
+                Verified Public Listing Metrics
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-bold text-[#FAF7F2] sm:text-4xl">
+                Over 41,900 Combined Resort Reviews &amp; Acclaimed Onsite Venues
+              </h2>
+            </div>
+            <a
+              href={BUSINESS_INFO.links.googleMapsListing}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#E8CA68] hover:underline"
+            >
+              <span>Inspect Live Google Maps Listing</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {VERIFIED_RATINGS_LEDGER.map((entry) => (
+              <div
+                key={`${entry.venue}-${entry.source}`}
+                className="rounded-xl border border-white/10 bg-[#111116] p-5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] tracking-wider text-[#A6A196] uppercase">
+                    {entry.source}
+                  </span>
+                  <span className="rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-2.5 py-0.5 font-mono text-xs font-bold text-[#E8CA68] tabular-nums">
+                    {entry.score}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-serif text-xl font-bold text-[#FAF7F2]">{entry.venue}</h3>
+                <p className="mt-0.5 font-mono text-xs text-[#D4AF37] tabular-nums">
+                  {entry.reviews}
+                </p>
+                <p className="mt-2 text-xs text-[#A6A196]">{entry.highlight}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WARM ALABASTER SECTION: RESORT SANCTUARY & PARADISE RD CONNECTIVITY */}
       <section className="bg-[#EFE9DC] py-20 text-[#121216] sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -488,7 +563,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Resort Sanctuary &amp; Convention Hub</span>
               </div>
-              <h2 className="font-serif text-4xl font-bold leading-tight text-[#121216] sm:text-5xl">
+              <h2 className="font-serif text-4xl leading-tight font-bold text-[#121216] sm:text-5xl">
                 Poolside Cabanas, Serenity Spa &amp; Direct Strip Connectivity
               </h2>
               <p className="text-base leading-relaxed text-[#5C574F]">
@@ -499,31 +574,33 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="overflow-hidden rounded-2xl border border-[#121216]/10 bg-white">
-                  <img
-                    src={assetUrl('resort-pool-cabanas.webp')}
-                    alt="Outdoor resort pool deck and private cabanas at Westgate Las Vegas"
-                    loading="lazy"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
+                  <div className="aspect-[16/10] w-full">
+                    <VerifiedImage
+                      src="resort-pool-cabanas.webp"
+                      alt="Outdoor resort pool deck and private cabanas at Westgate Las Vegas"
+                    />
+                  </div>
                   <div className="p-4">
                     <h3 className="font-serif text-xl font-bold">Outdoor Pool &amp; Cabanas</h3>
                     <p className="mt-1 text-xs text-[#5C574F]">
-                      Poolside loungers, hot tub, private cabanas, accessible pool lift, and Pool Bar &amp; Grill.
+                      Poolside loungers, hot tub, private cabanas, accessible pool lift, and Pool
+                      Bar &amp; Grill.
                     </p>
                   </div>
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-[#121216]/10 bg-white">
-                  <img
-                    src={assetUrl('amenity-serenity-spa.jpg')}
-                    alt="Serenity Spa and Salon interior at Westgate Las Vegas Resort"
-                    loading="lazy"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
+                  <div className="aspect-[16/10] w-full">
+                    <VerifiedImage
+                      src="transit-monorail-station.webp"
+                      alt="Onsite Westgate Las Vegas Monorail Station platform"
+                    />
+                  </div>
                   <div className="p-4">
-                    <h3 className="font-serif text-xl font-bold">Serenity Spa &amp; Salon</h3>
+                    <h3 className="font-serif text-xl font-bold">Onsite Monorail &amp; Loop</h3>
                     <p className="mt-1 text-xs text-[#5C574F]">
-                      Massage therapy, skin care, nail lounge, dry bar, and tranquil cascading waterfalls.
+                      Direct Westgate Monorail platform to the Strip plus Vegas Loop EV station to
+                      LVCC.
                     </p>
                   </div>
                 </div>
@@ -540,13 +617,13 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
               </div>
             </div>
 
-            {/* Connectivity & Distances Ledger */}
+            {/* Connectivity & One-Click Route Ledger */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl border border-[#121216]/12 bg-white p-6 shadow-md sm:p-8">
                 <div className="flex items-center justify-between border-b border-[#121216]/10 pb-4">
                   <div>
                     <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#9E7E21] uppercase">
-                      Verified Proximity
+                      Verified Proximity &amp; Instant Routing
                     </p>
                     <h3 className="mt-1 font-serif text-2xl font-bold text-[#121216]">
                       3000 Paradise Rd, Las Vegas
@@ -557,14 +634,21 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
 
                 <ul className="mt-4 divide-y divide-[#121216]/10">
                   {NEARBY_DISTANCES.map((item) => (
-                    <li key={item.place} className="flex items-start justify-between gap-3 py-3">
+                    <li key={item.place} className="flex items-center justify-between gap-3 py-3">
                       <div>
                         <p className="text-sm font-semibold text-[#121216]">{item.place}</p>
                         <p className="text-xs text-[#5C574F]">{item.detail}</p>
                       </div>
-                      <span className="shrink-0 rounded-md bg-[#F8F5EE] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#9E7E21] tabular-nums">
-                        {item.distance}
-                      </span>
+                      <a
+                        href={buildGoogleDirectionsUrl(item.originQuery, item.mode)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`Launch Google Maps route from ${item.place}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#9E7E21]/30 bg-[#F8F5EE] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#9E7E21] tabular-nums transition hover:bg-[#D4AF37] hover:text-[#09090B]"
+                      >
+                        <span>{item.distance}</span>
+                        <Compass className="h-3 w-3" />
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -576,15 +660,15 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold text-[#09090B] uppercase transition hover:bg-[#E8CA68]"
                   >
-                    <MapPin className="h-3.5 w-3.5" />
-                    <span>Google Maps Directions</span>
+                    <Navigation className="h-3.5 w-3.5" />
+                    <span>Live GPS Directions</span>
                   </a>
                   <Link
                     to="/contact"
                     className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#121216]/20 px-4 py-2.5 text-xs font-semibold text-[#121216] uppercase transition hover:border-[#9E7E21]"
                   >
                     <Train className="h-3.5 w-3.5 text-[#9E7E21]" />
-                    <span>Transit &amp; Arrival Guide</span>
+                    <span>Interactive Map Hub</span>
                   </Link>
                 </div>
               </div>
@@ -592,6 +676,12 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <SuiteDossierModal
+        room={inspectedRoom}
+        onClose={() => setInspectedRoom(null)}
+        onReserve={(id) => onOpenBooking(id)}
+      />
     </div>
   )
 }
