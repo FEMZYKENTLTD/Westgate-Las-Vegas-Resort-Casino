@@ -2,6 +2,9 @@
 
 > **Independent Commercial Proposal Disclosure:** This repository contains a proposed commercial website solution architected, designed, and engineered by **KERIFEM DIGITAL VENTURES** using strictly verified public listing data for **Westgate Las Vegas Resort & Casino**. It has not yet been commissioned, endorsed, or approved by Westgate Resorts, Ltd.
 
+- **Live Production URL:** [`https://westgate-las-vegas-resort-casino.vercel.app`](https://westgate-las-vegas-resort-casino.vercel.app)
+- **Repository:** [`https://github.com/FEMZYKENTLTD/Westgate-Las-Vegas-Resort-Casino`](https://github.com/FEMZYKENTLTD/Westgate-Las-Vegas-Resort-Casino)
+
 ---
 
 ## 1. Verified Business Identity (Source of Truth)
