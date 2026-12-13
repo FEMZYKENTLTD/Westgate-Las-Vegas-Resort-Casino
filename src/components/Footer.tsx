@@ -1,0 +1,249 @@
+import { Clock, ExternalLink, FileText, MapPin, Phone, ShieldAlert, Star, Train } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { BUSINESS_INFO } from '../data/resortData'
+
+interface FooterProps {
+  onOpenBooking: () => void
+}
+
+export function Footer({ onOpenBooking }: FooterProps) {
+  return (
+    <footer className="border-t border-[#D4AF37]/25 bg-[#060608] text-[#FAF7F2]">
+      {/* Pre-Footer Marquee CTA Strip */}
+      <div className="border-b border-white/10 bg-[#111116]">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center">
+          <div>
+            <p className="font-mono text-xs tracking-[0.22em] text-[#D4AF37] uppercase">
+              Adjacent to LVCC · One Block from the Strip
+            </p>
+            <h2 className="mt-1.5 text-3xl font-semibold text-[#FAF7F2] sm:text-4xl">
+              Legendary. Vegas. Fun. — Ready When You Are.
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onOpenBooking}
+              className="rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold tracking-wide text-[#09090B] uppercase transition hover:bg-[#E8CA68]"
+            >
+              Check Official Rates
+            </button>
+            <a
+              href={BUSINESS_INFO.phone.href}
+              className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#09090B] px-5 py-3 text-sm font-medium text-[#FAF7F2] transition hover:border-[#D4AF37] hover:text-[#E8CA68]"
+            >
+              <Phone className="h-4 w-4 text-[#D4AF37]" />
+              <span className="tabular-nums">{BUSINESS_INFO.phone.display}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Footer Grid */}
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Col 1: Verified Resort Identity */}
+          <div className="lg:col-span-4 space-y-4">
+            <div>
+              <p className="font-serif text-2xl font-bold tracking-[0.08em] text-[#FAF7F2] uppercase">
+                Westgate Las Vegas
+              </p>
+              <p className="font-mono text-[11px] tracking-[0.22em] text-[#D4AF37] uppercase">
+                Resort &amp; Casino · {BUSINESS_INFO.formerName}
+              </p>
+            </div>
+            <p className="text-sm leading-relaxed text-[#A6A196]">
+              {BUSINESS_INFO.summaryDescription}
+            </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-[#FAF7F2]">
+              <Star className="h-3.5 w-3.5 fill-[#D4AF37] text-[#D4AF37]" />
+              <span className="font-mono font-semibold tabular-nums">4.1 / 5</span>
+              <span className="text-[#A6A196]">· 30,699 Google Reviews · 4-Star Hotel</span>
+            </div>
+          </div>
+
+          {/* Col 2: Explore */}
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-xs font-semibold tracking-[0.2em] text-[#E8CA68] uppercase">
+              Resort Guide
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#A6A196]">
+              <li>
+                <Link to="/" className="transition hover:text-[#FAF7F2]">
+                  Resort Overview
+                </Link>
+              </li>
+              <li>
+                <Link to="/accommodations" className="transition hover:text-[#FAF7F2]">
+                  Rooms &amp; Sky Villas
+                </Link>
+              </li>
+              <li>
+                <Link to="/casino-entertainment" className="transition hover:text-[#FAF7F2]">
+                  Casino, SuperBook® &amp; Shows
+                </Link>
+              </li>
+              <li>
+                <Link to="/dining" className="transition hover:text-[#FAF7F2]">
+                  13 Restaurants &amp; Bars
+                </Link>
+              </li>
+              <li>
+                <Link to="/amenities" className="transition hover:text-[#FAF7F2]">
+                  Serenity Spa, Pool &amp; Meetings
+                </Link>
+              </li>
+              <li>
+                <Link to="/gallery" className="transition hover:text-[#FAF7F2]">
+                  Verified Photo Gallery
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className="transition hover:text-[#FAF7F2]">
+                  Policies &amp; Guest FAQ
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="transition hover:text-[#FAF7F2]">
+                  Location &amp; Transit
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 3: Verified External Destinations */}
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-xs font-semibold tracking-[0.2em] text-[#E8CA68] uppercase">
+              Verified Official Links
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#A6A196]">
+              <li>
+                <a
+                  href={BUSINESS_INFO.links.officialWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition hover:text-[#FAF7F2]"
+                >
+                  <span>Official Westgate Las Vegas Site</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#D4AF37]" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS_INFO.links.officialBooking}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition hover:text-[#FAF7F2]"
+                >
+                  <span>Official Room Reservations</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#D4AF37]" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS_INFO.links.googleMapsListing}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition hover:text-[#FAF7F2]"
+                >
+                  <span>Google Maps Verified Listing</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#D4AF37]" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS_INFO.links.officialRewards}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition hover:text-[#FAF7F2]"
+                >
+                  <span>WOW Casino Rewards Program</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#D4AF37]" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS_INFO.links.resortMapPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition hover:text-[#FAF7F2]"
+                >
+                  <FileText className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <span>Official Property Map (PDF)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Address & Hours */}
+          <div className="lg:col-span-3 space-y-3 text-sm text-[#A6A196]">
+            <h3 className="font-mono text-xs font-semibold tracking-[0.2em] text-[#E8CA68] uppercase">
+              Location &amp; Front Desk
+            </h3>
+            <div className="flex items-start gap-2.5 pt-1">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
+              <div>
+                <p className="text-[#FAF7F2]">{BUSINESS_INFO.address.full}</p>
+                <p className="font-mono text-xs text-[#A6A196]">
+                  Plus Code: {BUSINESS_INFO.address.plusCode}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Phone className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+              <a
+                href={BUSINESS_INFO.phone.href}
+                className="font-mono text-[#FAF7F2] tabular-nums transition hover:text-[#E8CA68]"
+              >
+                {BUSINESS_INFO.phone.display}
+              </a>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
+              <div>
+                <p className="text-[#FAF7F2]">24-Hour Front Desk &amp; Casino</p>
+                <p className="text-xs">
+                  Check-in {BUSINESS_INFO.policies.checkIn} · Check-out {BUSINESS_INFO.policies.checkOut}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <Train className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
+              <p className="text-xs">
+                Onsite Las Vegas Monorail Station &amp; Vegas Loop Westgate Station
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* KERIFEM DIGITAL VENTURES Mandatory Proposal Disclosure */}
+        <div className="mt-12 rounded-xl border border-[#D4AF37]/25 bg-[#111116]/90 p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#D4AF37]" />
+              <div className="text-xs leading-relaxed text-[#A6A196]">
+                <p className="font-semibold tracking-wide text-[#FAF7F2] uppercase">
+                  Independent Commercial Website Proposal — KERIFEM DIGITAL VENTURES
+                </p>
+                <p className="mt-1">
+                  This website is an independent proposed digital experience designed and engineered by{' '}
+                  <span className="font-medium text-[#E8CA68]">KERIFEM DIGITAL VENTURES</span> using strictly verified public listing information for{' '}
+                  <span className="text-[#FAF7F2]">Westgate Las Vegas Resort &amp; Casino</span>. It has not yet been commissioned, endorsed, or approved by Westgate Resorts, Ltd. All trademarks and property names belong to their respective owners.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#A6A196] sm:flex-row">
+          <p>
+            Proposed Digital Solution by <strong className="text-[#FAF7F2]">KERIFEM DIGITAL VENTURES</strong> · Verified Source: Google Maps &amp; Westgate Las Vegas
+          </p>
+          <p className="font-mono tabular-nums">
+            {BUSINESS_INFO.coordinates.display} · Must be 21+ to gamble. Please play responsibly.
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
+}
