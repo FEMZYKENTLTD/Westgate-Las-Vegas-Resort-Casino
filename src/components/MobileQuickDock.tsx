@@ -8,16 +8,16 @@ interface MobileQuickDockProps {
 export function MobileQuickDock({ onOpenBooking }: MobileQuickDockProps) {
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D4AF37]/40 bg-[#09090B]/97 px-3 py-2.5 shadow-2xl backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#CFC8BB] bg-white px-3 py-2.5 shadow-xl lg:hidden"
       role="region"
       aria-label="Mobile quick actions"
     >
       <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
         <a
           href={BUSINESS_INFO.phone.href}
-          className="flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#111116] px-2.5 py-2.5 text-sm font-semibold text-[#FAF7F2] transition active:scale-[0.98]"
+          className="flex items-center justify-center gap-1.5 rounded-md border border-[#CFC8BB] bg-[#F7F5F0] px-2.5 py-2.5 text-sm font-bold text-[#111318] transition active:scale-[0.98]"
         >
-          <Phone className="h-4 w-4 text-[#D4AF37]" />
+          <Phone className="h-4 w-4 text-[#7A560C]" />
           <span>Call Desk</span>
         </a>
 
@@ -25,18 +25,18 @@ export function MobileQuickDock({ onOpenBooking }: MobileQuickDockProps) {
           href={BUSINESS_INFO.links.googleMapsDirections}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#111116] px-2.5 py-2.5 text-sm font-semibold text-[#FAF7F2] transition active:scale-[0.98]"
+          className="flex items-center justify-center gap-1.5 rounded-md border border-[#CFC8BB] bg-[#F7F5F0] px-2.5 py-2.5 text-sm font-bold text-[#111318] transition active:scale-[0.98]"
         >
-          <Navigation className="h-4 w-4 text-[#D4AF37]" />
+          <Navigation className="h-4 w-4 text-[#7A560C]" />
           <span>Directions</span>
         </a>
 
         <button
           type="button"
           onClick={onOpenBooking}
-          className="flex items-center justify-center gap-1.5 rounded-lg bg-[#D4AF37] px-2.5 py-2.5 text-sm font-bold tracking-wide text-[#09090B] uppercase transition active:scale-[0.98]"
+          className="flex items-center justify-center gap-1.5 rounded-md bg-[#141923] px-2.5 py-2.5 text-sm font-bold tracking-wide text-white uppercase transition active:scale-[0.98]"
         >
-          <Calendar className="h-4 w-4" />
+          <Calendar className="h-4 w-4 text-[#E8C56B]" />
           <span>Rates</span>
         </button>
       </div>

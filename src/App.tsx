@@ -29,27 +29,27 @@ const ContactPage = lazy(() =>
 
 function NotFoundPage() {
   return (
-    <section className="flex min-h-[65vh] flex-col items-center justify-center px-4 py-20 text-center">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#E8CA68] uppercase">
+    <section className="flex min-h-[65vh] flex-col items-center justify-center bg-[#F7F5F0] px-4 py-20 text-center">
+      <p className="text-xs font-bold tracking-[0.14em] text-[#7A560C] uppercase">
         404 · Page Not Found
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-bold text-[#FAF7F2] sm:text-5xl">
+      <h1 className="mt-3 font-serif text-4xl font-bold text-[#111318] sm:text-5xl">
         Return to Westgate Las Vegas
       </h1>
-      <p className="mt-3 max-w-md text-base leading-relaxed text-[#DDD7CB]">
+      <p className="mt-3 max-w-md text-base leading-relaxed text-[#252932]">
         The page you requested could not be found. Explore our verified resort overview,
         accommodations, casino, or directions hub below.
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         <Link
           to="/"
-          className="rounded-lg bg-[#D4AF37] px-5 py-3 text-sm font-bold tracking-wider text-[#09090B] uppercase transition hover:bg-[#E8CA68]"
+          className="rounded-md bg-[#141923] px-5 py-3 text-sm font-bold tracking-wide text-white uppercase transition hover:bg-[#232B3A]"
         >
           Resort Overview
         </Link>
         <Link
           to="/contact"
-          className="rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-[#FAF7F2] transition hover:border-[#D4AF37]"
+          className="rounded-md border border-[#141923]/30 bg-white px-5 py-3 text-sm font-semibold text-[#111318] transition hover:border-[#141923]"
         >
           Location &amp; Directions
         </Link>
@@ -72,19 +72,19 @@ export function App() {
       <ScrollToTop />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#D4AF37] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#09090B]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#141923] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white"
       >
         Skip to main content
       </a>
 
-      <div className="flex min-h-screen flex-col bg-[#09090B] text-[#FAF7F2]">
+      <div className="flex min-h-screen flex-col bg-white text-[#111318]">
         <Navbar onOpenBooking={handleOpenBooking} />
 
         <main id="main-content" className="flex-1">
           <Suspense
             fallback={
-              <div className="flex min-h-[55vh] items-center justify-center">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#D4AF37] border-t-transparent" />
+              <div className="flex min-h-[55vh] items-center justify-center bg-[#F7F5F0]">
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#141923] border-t-transparent" />
               </div>
             }
           >

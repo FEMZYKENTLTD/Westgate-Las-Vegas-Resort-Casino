@@ -171,20 +171,20 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#111116] text-[#FAF7F2] shadow-2xl">
+    <div className="overflow-hidden rounded-lg border border-[#D8D2C5] bg-white text-[#111318] shadow-sm">
       {/* Top Bar: Map Mode Switcher & Verified Coordinates */}
-      <div className="flex flex-col justify-between gap-4 border-b border-white/15 bg-[#16161D] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#D8D2C5] bg-[#F7F5F0] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
         <div>
-          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#E8CA68] uppercase">
+          <p className="text-xs font-bold tracking-[0.12em] text-[#7A560C] uppercase">
             Interactive Navigation &amp; Corridor Map
           </p>
-          <h3 className="mt-1 font-serif text-2xl font-bold text-[#FAF7F2]">
+          <h3 className="mt-1 font-serif text-2xl font-bold text-[#111318]">
             {BUSINESS_INFO.address.full}
           </h3>
         </div>
 
         <div
-          className="inline-flex rounded-xl border border-white/20 bg-[#09090B] p-1"
+          className="inline-flex rounded-md border border-[#CFC8BB] bg-white p-1"
           role="tablist"
           aria-label="Map display mode"
         >
@@ -193,10 +193,10 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
             role="tab"
             aria-selected={mapView === 'google-embed'}
             onClick={() => setMapView('google-embed')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
               mapView === 'google-embed'
-                ? 'bg-[#D4AF37] font-bold text-[#09090B]'
-                : 'text-[#EDE8DD] hover:text-[#FAF7F2]'
+                ? 'bg-[#141923] text-white'
+                : 'text-[#252932] hover:text-[#111318]'
             }`}
           >
             <MapIcon className="h-4 w-4" />
@@ -207,10 +207,10 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
             role="tab"
             aria-selected={mapView === 'corridor-blueprint'}
             onClick={() => setMapView('corridor-blueprint')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
               mapView === 'corridor-blueprint'
-                ? 'bg-[#D4AF37] font-bold text-[#09090B]'
-                : 'text-[#EDE8DD] hover:text-[#FAF7F2]'
+                ? 'bg-[#141923] text-white'
+                : 'text-[#252932] hover:text-[#111318]'
             }`}
           >
             <Compass className="h-4 w-4" />
@@ -220,9 +220,9 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
       </div>
 
       {/* Map Viewport */}
-      <div className="relative border-b border-white/15 bg-[#09090B]">
+      <div className="relative border-b border-[#D8D2C5] bg-white">
         {mapView === 'google-embed' ? (
-          <div className="relative">
+          <div>
             <div
               className={compact ? 'aspect-[16/9] w-full' : 'aspect-[16/10] min-h-[340px] w-full'}
             >
@@ -236,14 +236,14 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 bg-[#0D0D12] px-5 py-3.5 text-xs sm:text-sm">
-              <div className="flex flex-wrap items-center gap-2 text-[#DDD7CB]">
-                <MapPin className="h-4 w-4 text-[#D4AF37]" />
-                <span className="font-mono font-medium text-[#FAF7F2] tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D8D2C5] bg-[#F7F5F0] px-5 py-3.5 text-xs sm:text-sm">
+              <div className="flex flex-wrap items-center gap-2 text-[#252932]">
+                <MapPin className="h-4 w-4 text-[#7A560C]" />
+                <span className="font-bold text-[#111318] tabular-nums">
                   {BUSINESS_INFO.coordinates.display}
                 </span>
-                <span className="text-white/35">·</span>
-                <span className="font-mono text-[#DDD7CB]">
+                <span className="text-[#454B57]">·</span>
+                <span className="font-medium text-[#252932]">
                   Plus Code: {BUSINESS_INFO.address.plusCode}
                 </span>
               </div>
@@ -252,24 +252,24 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                 <button
                   type="button"
                   onClick={() => handleCopy(BUSINESS_INFO.address.full, 'address')}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-[#16161D] px-3 py-1.5 text-xs font-medium text-[#FAF7F2] transition hover:border-[#D4AF37]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#CFC8BB] bg-white px-3 py-1.5 text-xs font-bold text-[#111318] transition hover:border-[#141923]"
                 >
                   {copiedKey === 'address' ? (
-                    <Check className="h-3.5 w-3.5 text-[#E8CA68]" />
+                    <Check className="h-3.5 w-3.5 text-[#7A560C]" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <Copy className="h-3.5 w-3.5 text-[#7A560C]" />
                   )}
                   <span>{copiedKey === 'address' ? 'Copied Address' : 'Copy Address'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleCopy(BUSINESS_INFO.address.plusCode, 'plus')}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-[#16161D] px-3 py-1.5 text-xs font-medium text-[#FAF7F2] transition hover:border-[#D4AF37]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#CFC8BB] bg-white px-3 py-1.5 text-xs font-bold text-[#111318] transition hover:border-[#141923]"
                 >
                   {copiedKey === 'plus' ? (
-                    <Check className="h-3.5 w-3.5 text-[#E8CA68]" />
+                    <Check className="h-3.5 w-3.5 text-[#7A560C]" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <Copy className="h-3.5 w-3.5 text-[#7A560C]" />
                   )}
                   <span>{copiedKey === 'plus' ? 'Copied Plus Code' : 'Copy Plus Code'}</span>
                 </button>
@@ -277,7 +277,7 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                   href={BUSINESS_INFO.links.googleMapsListing}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#D4AF37]/40 bg-[#D4AF37]/15 px-3 py-1.5 text-xs font-semibold text-[#E8CA68] transition hover:bg-[#D4AF37]/25"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#141923] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#232B3A]"
                 >
                   <span>Full Google Maps Listing</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -287,22 +287,15 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
           </div>
         ) : (
           <div className="p-4 sm:p-6">
-            <div className="overflow-hidden rounded-xl border border-[#D4AF37]/30 bg-[#07070A] p-3">
+            <div className="overflow-hidden rounded-lg border border-[#CFC8BB] bg-[#FAF8F4] p-3">
               <svg
                 viewBox="0 0 680 430"
                 className="h-auto w-full select-none"
                 role="img"
                 aria-label="Interactive Las Vegas Paradise Road, Strip, Monorail, Vegas Loop, LVCC and Airport schematic map"
               >
-                <defs>
-                  <radialGradient id="westgateGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.42" />
-                    <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-
-                {/* Subtle Blueprint Grid */}
-                <g stroke="rgba(255,255,255,0.05)" strokeWidth="1">
+                {/* Clean Architectural Map Grid */}
+                <g stroke="#E5E0D5" strokeWidth="1">
                   {[60, 120, 180, 240, 300, 360].map((y) => (
                     <line key={`hy-${y}`} x1="0" y1={y} x2="680" y2={y} />
                   ))}
@@ -317,23 +310,18 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                   y="150"
                   width="162"
                   height="140"
-                  rx="14"
-                  fill="rgba(34, 84, 61, 0.24)"
-                  stroke="rgba(212, 175, 55, 0.35)"
+                  rx="10"
+                  fill="#E4EFE7"
+                  stroke="#86A88F"
                   strokeDasharray="4 4"
                 />
                 <text
                   x="581"
                   y="224"
                   textAnchor="middle"
-                  fill="#EDE8DD"
-                  fontSize="11.5"
-                  fontWeight="600"
-                  paintOrder="stroke"
-                  stroke="#07070A"
-                  strokeWidth="4"
-                  strokeLinejoin="round"
-                  fontFamily="JetBrains Mono, monospace"
+                  fill="#1E3A28"
+                  fontSize="12"
+                  fontWeight="700"
                 >
                   LAS VEGAS COUNTRY CLUB
                 </text>
@@ -341,44 +329,34 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                 {/* Major Arterials: Las Vegas Strip (West) & Paradise Rd (Center) */}
                 <path
                   d="M 170 25 L 170 405"
-                  stroke="rgba(255,255,255,0.28)"
+                  stroke="#D3CCC0"
                   strokeWidth="12"
                   strokeLinecap="round"
                 />
                 <text
                   x="148"
                   y="345"
-                  fill="#FAF7F2"
-                  fontSize="11.5"
-                  fontWeight="600"
-                  paintOrder="stroke"
-                  stroke="#07070A"
-                  strokeWidth="4"
-                  strokeLinejoin="round"
+                  fill="#252932"
+                  fontSize="12"
+                  fontWeight="700"
                   transform="rotate(-90 148 345)"
-                  fontFamily="JetBrains Mono, monospace"
                 >
                   LAS VEGAS BLVD (THE STRIP)
                 </text>
 
                 <path
                   d="M 440 35 L 440 405"
-                  stroke="rgba(212,175,55,0.34)"
+                  stroke="#DFC484"
                   strokeWidth="12"
                   strokeLinecap="round"
                 />
                 <text
                   x="464"
                   y="358"
-                  fill="#E8CA68"
-                  fontSize="11.5"
-                  fontWeight="600"
-                  paintOrder="stroke"
-                  stroke="#07070A"
-                  strokeWidth="4"
-                  strokeLinejoin="round"
+                  fill="#7A560C"
+                  fontSize="12"
+                  fontWeight="700"
                   transform="rotate(-90 464 358)"
-                  fontFamily="JetBrains Mono, monospace"
                 >
                   PARADISE RD CORRIDOR
                 </text>
@@ -386,22 +364,11 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                 {/* Elvis Presley Blvd Cross-Connector (1 Block to Strip) */}
                 <path
                   d="M 170 165 L 495 165"
-                  stroke="rgba(255,255,255,0.25)"
+                  stroke="#D3CCC0"
                   strokeWidth="8"
                   strokeLinecap="round"
                 />
-                <text
-                  x="255"
-                  y="155"
-                  fill="#EDE8DD"
-                  fontSize="11"
-                  fontWeight="600"
-                  paintOrder="stroke"
-                  stroke="#07070A"
-                  strokeWidth="4"
-                  strokeLinejoin="round"
-                  fontFamily="JetBrains Mono, monospace"
-                >
+                <text x="255" y="153" fill="#111318" fontSize="12" fontWeight="700">
                   1 BLOCK TO STRIP
                 </text>
 
@@ -409,22 +376,11 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                 <path
                   d="M 300 400 L 345 275 L 345 145 L 280 95"
                   fill="none"
-                  stroke="#7DD3FC"
+                  stroke="#0369A1"
                   strokeWidth="3.5"
                   strokeDasharray="7 5"
                 />
-                <text
-                  x="266"
-                  y="322"
-                  fill="#7DD3FC"
-                  fontSize="11"
-                  fontWeight="600"
-                  paintOrder="stroke"
-                  stroke="#07070A"
-                  strokeWidth="4"
-                  strokeLinejoin="round"
-                  fontFamily="JetBrains Mono, monospace"
-                >
+                <text x="252" y="322" fill="#0369A1" fontSize="12" fontWeight="700">
                   LAS VEGAS MONORAIL
                 </text>
 
@@ -432,27 +388,13 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                 <path
                   d="M 190 140 Q 320 225 385 225 T 440 278"
                   fill="none"
-                  stroke="#6EE7B7"
+                  stroke="#047857"
                   strokeWidth="3.5"
                   strokeDasharray="4 4"
                 />
-                <text
-                  x="245"
-                  y="248"
-                  fill="#6EE7B7"
-                  fontSize="11"
-                  fontWeight="600"
-                  paintOrder="stroke"
-                  stroke="#07070A"
-                  strokeWidth="4"
-                  strokeLinejoin="round"
-                  fontFamily="JetBrains Mono, monospace"
-                >
+                <text x="235" y="248" fill="#047857" fontSize="12" fontWeight="700">
                   VEGAS LOOP EV TUNNEL
                 </text>
-
-                {/* Westgate Halo */}
-                <circle cx="440" cy="165" r="54" fill="url(#westgateGlow)" />
 
                 {/* Interactive Landmark Nodes */}
                 {SCHEMATIC_NODES.map((node) => {
@@ -473,20 +415,20 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                       <circle
                         cx={node.x}
                         cy={node.y}
-                        r={isWestgate ? 15 : isSelected ? 11 : 8.5}
-                        fill={isWestgate ? '#D4AF37' : isSelected ? '#E8CA68' : '#16161D'}
-                        stroke={isWestgate ? '#FAF7F2' : '#D4AF37'}
+                        r={isWestgate ? 14 : isSelected ? 11 : 8.5}
+                        fill={isWestgate ? '#141923' : isSelected ? '#7A560C' : '#FFFFFF'}
+                        stroke={isWestgate ? '#B88619' : '#141923'}
                         strokeWidth={isSelected ? 3 : 2}
                       />
                       <text
                         x={node.x}
-                        y={node.y - (isWestgate ? 22 : 15)}
+                        y={node.y - (isWestgate ? 20 : 14)}
                         textAnchor="middle"
-                        fill={isWestgate || isSelected ? '#FAF7F2' : '#E8CA68'}
-                        fontSize={isWestgate ? '12.5' : '11.5'}
-                        fontWeight="700"
+                        fill="#111318"
+                        fontSize={isWestgate ? '13' : '12'}
+                        fontWeight="800"
                         paintOrder="stroke"
-                        stroke="#07070A"
+                        stroke="#FAF8F4"
                         strokeWidth="4.5"
                         strokeLinejoin="round"
                       >
@@ -499,26 +441,26 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
             </div>
 
             {/* Selected Blueprint Pin Summary */}
-            <div className="mt-4 flex flex-col justify-between gap-4 rounded-xl border border-[#D4AF37]/35 bg-[#14141B] p-4 sm:flex-row sm:items-center">
+            <div className="mt-4 flex flex-col justify-between gap-4 rounded-lg border border-[#D8D2C5] bg-[#F7F5F0] p-4 sm:flex-row sm:items-center">
               <div>
                 <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-[#D4AF37]" />
-                  <span className="font-mono text-xs font-semibold text-[#E8CA68] uppercase">
+                  <Zap className="h-4 w-4 text-[#7A560C]" />
+                  <span className="text-xs font-bold text-[#7A560C] uppercase">
                     {activeNode.distance}
                   </span>
                 </div>
-                <p className="mt-1 font-serif text-xl font-bold text-[#FAF7F2]">
+                <p className="mt-1 font-serif text-xl font-bold text-[#111318]">
                   {activeNode.name}
                 </p>
-                <p className="mt-0.5 text-sm text-[#DDD7CB]">{activeNode.subtitle}</p>
+                <p className="mt-0.5 text-sm text-[#252932]">{activeNode.subtitle}</p>
               </div>
               <a
                 href={buildGoogleDirectionsUrl(activeNode.originQuery, activeNode.mode)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-xs font-bold text-[#09090B] uppercase transition hover:bg-[#E8CA68] sm:text-sm"
+                className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#141923] px-4 py-2.5 text-xs font-bold text-white uppercase transition hover:bg-[#232B3A] sm:text-sm"
               >
-                <Navigation className="h-4 w-4" />
+                <Navigation className="h-4 w-4 text-[#E8C56B]" />
                 <span>Route From Here</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -531,17 +473,17 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
       <div className="p-5 sm:p-6 space-y-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#E8CA68] uppercase">
+            <p className="text-xs font-bold tracking-[0.12em] text-[#7A560C] uppercase">
               Turn-by-Turn Directions Launcher
             </p>
-            <h4 className="mt-1 font-serif text-2xl font-bold text-[#FAF7F2]">
+            <h4 className="mt-1 font-serif text-2xl font-bold text-[#111318]">
               Choose Starting Point &amp; Travel Mode
             </h4>
           </div>
 
           {/* Travel Mode Switcher */}
           <div
-            className="inline-flex rounded-xl border border-white/20 bg-[#09090B] p-1"
+            className="inline-flex rounded-md border border-[#CFC8BB] bg-[#F7F5F0] p-1"
             role="group"
             aria-label="Travel mode"
           >
@@ -557,10 +499,10 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                   key={m.id}
                   type="button"
                   onClick={() => setTravelMode(m.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
                     active
-                      ? 'bg-[#D4AF37] font-bold text-[#09090B]'
-                      : 'text-[#EDE8DD] hover:text-[#FAF7F2]'
+                      ? 'bg-[#141923] text-white'
+                      : 'text-[#252932] hover:text-[#111318]'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -571,7 +513,7 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
           </div>
         </div>
 
-        {/* Preset Origin Pills */}
+        {/* Preset Origin Buttons */}
         <div className="flex flex-wrap gap-2">
           {VERIFIED_DIRECTION_ORIGINS.map((preset) => {
             const isSelected = !customOrigin.trim() && selectedPresetId === preset.id
@@ -580,56 +522,56 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                 key={preset.id}
                 type="button"
                 onClick={() => handleSelectPreset(preset.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition sm:text-sm ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
                   isSelected
-                    ? 'bg-[#D4AF37] font-bold text-[#09090B]'
-                    : 'border border-white/20 bg-[#09090B] text-[#FAF7F2] hover:border-[#D4AF37]/60'
+                    ? 'bg-[#141923] text-white'
+                    : 'border border-[#CFC8BB] bg-[#F7F5F0] text-[#111318] hover:border-[#141923]'
                 }`}
               >
                 {preset.id === 'live-gps' && <LocateFixed className="h-4 w-4" />}
                 <span>{preset.shortLabel}</span>
-                <span className="font-mono text-xs opacity-90">({preset.verifiedDistance})</span>
+                <span className="text-xs font-normal opacity-90 tabular-nums">
+                  ({preset.verifiedDistance})
+                </span>
               </button>
             )
           })}
         </div>
 
         {/* Custom Origin Input */}
-        <div className="grid gap-3 sm:grid-cols-12">
-          <div className="sm:col-span-12">
-            <label
-              htmlFor="directions-custom-origin"
-              className="block font-mono text-xs font-semibold tracking-[0.12em] text-[#DDD7CB] uppercase"
-            >
-              Or Enter Custom Starting Address / Hotel / Landmark (Leave Blank for Live GPS)
-            </label>
-            <input
-              id="directions-custom-origin"
-              type="text"
-              value={customOrigin}
-              onChange={(e) => setCustomOrigin(e.target.value)}
-              placeholder="e.g., Bellagio Las Vegas, Allegiant Stadium, or LAS Terminal 3..."
-              className="mt-1.5 w-full rounded-xl border border-white/20 bg-[#09090B] px-4 py-3 text-sm text-[#FAF7F2] placeholder:text-[#C8C1B4] focus:border-[#D4AF37] focus:outline-none"
-            />
-          </div>
+        <div>
+          <label
+            htmlFor="directions-custom-origin"
+            className="block text-xs font-bold tracking-[0.08em] text-[#111318] uppercase"
+          >
+            Or Enter Custom Starting Address / Hotel / Landmark (Leave Blank for Live GPS)
+          </label>
+          <input
+            id="directions-custom-origin"
+            type="text"
+            value={customOrigin}
+            onChange={(e) => setCustomOrigin(e.target.value)}
+            placeholder="e.g., Bellagio Las Vegas, Allegiant Stadium, or LAS Terminal 3..."
+            className="mt-1.5 w-full rounded-md border border-[#CFC8BB] bg-white px-4 py-3 text-sm font-medium text-[#111318] placeholder:text-[#454B57] focus:border-[#141923] focus:outline-none"
+          />
         </div>
 
         {/* Active Route Guidance Banner */}
-        <div className="rounded-xl border border-white/15 bg-[#09090B] p-4">
+        <div className="rounded-lg border border-[#D8D2C5] bg-[#F7F5F0] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-semibold text-[#FAF7F2]">
+            <p className="text-sm font-bold text-[#111318]">
               Route:{' '}
-              <span className="text-[#E8CA68]">
+              <span className="text-[#7A560C]">
                 {customOrigin.trim() ? customOrigin.trim() : selectedPreset.label}
               </span>{' '}
-              → <span className="text-[#FAF7F2]">3000 Paradise Rd, Las Vegas, NV 89109</span>
+              → <span className="text-[#111318]">3000 Paradise Rd, Las Vegas, NV 89109</span>
             </p>
-            <span className="rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-3 py-0.5 font-mono text-xs font-semibold text-[#E8CA68] uppercase">
+            <span className="rounded-md border border-[#CFC8BB] bg-white px-3 py-0.5 text-xs font-bold text-[#141923] uppercase">
               {travelMode} mode
             </span>
           </div>
           {!customOrigin.trim() && (
-            <p className="mt-1.5 text-sm leading-relaxed text-[#DDD7CB]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[#252932]">
               {selectedPreset.verifiedNote}
             </p>
           )}
@@ -641,9 +583,9 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
             href={googleDirectionsHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-4 py-3 text-xs font-bold tracking-wider text-[#09090B] uppercase transition hover:bg-[#E8CA68] sm:text-sm"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#141923] px-4 py-3 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-[#232B3A] sm:text-sm"
           >
-            <Navigation className="h-4 w-4" />
+            <Navigation className="h-4 w-4 text-[#E8C56B]" />
             <span>Open in Google Maps</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -652,9 +594,9 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
             href={appleDirectionsHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/45 bg-[#09090B] px-4 py-3 text-xs font-semibold tracking-wider text-[#FAF7F2] uppercase transition hover:border-[#D4AF37] hover:text-[#E8CA68] sm:text-sm"
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CFC8BB] bg-white px-4 py-3 text-xs font-bold tracking-wide text-[#111318] uppercase transition hover:border-[#141923] sm:text-sm"
           >
-            <Compass className="h-4 w-4 text-[#D4AF37]" />
+            <Compass className="h-4 w-4 text-[#7A560C]" />
             <span>Open in Apple Maps</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -667,12 +609,12 @@ export function DirectionsHub({ compact = false }: DirectionsHubProps) {
                 'coords',
               )
             }
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-[#09090B] px-4 py-3 font-mono text-xs font-medium text-[#EDE8DD] transition hover:border-[#D4AF37] hover:text-[#FAF7F2] sm:col-span-2 sm:text-sm lg:col-span-1"
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-[#CFC8BB] bg-[#F7F5F0] px-4 py-3 text-xs font-bold text-[#111318] tabular-nums transition hover:border-[#141923] sm:col-span-2 sm:text-sm lg:col-span-1"
           >
             {copiedKey === 'coords' ? (
-              <Check className="h-4 w-4 text-[#E8CA68]" />
+              <Check className="h-4 w-4 text-[#7A560C]" />
             ) : (
-              <Copy className="h-4 w-4 text-[#D4AF37]" />
+              <Copy className="h-4 w-4 text-[#7A560C]" />
             )}
             <span>
               {copiedKey === 'coords'

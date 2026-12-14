@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, HelpCircle, Phone, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { BUSINESS_INFO, VERIFIED_FAQS } from '../data/resortData'
@@ -32,30 +31,30 @@ export function FaqPage() {
   return (
     <div>
       {/* Header */}
-      <section className="border-b border-[#D4AF37]/30 bg-[#09090B] py-16 sm:py-20">
+      <section className="border-b border-[#D8D2C5] bg-[#F7F5F0] py-14 sm:py-18">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-[#111116] px-4 py-1.5 text-xs font-semibold text-[#E8CA68] sm:text-sm">
+          <div className="inline-flex items-center gap-2 rounded-md border border-[#CFC8BB] bg-white px-3.5 py-1.5 text-xs font-bold text-[#7A560C] uppercase sm:text-sm">
             <HelpCircle className="h-4 w-4" />
             <span>100% Verified Listing &amp; Property Answers</span>
           </div>
-          <h1 className="mt-4 font-serif text-4xl font-bold text-[#FAF7F2] sm:text-6xl">
+          <h1 className="mt-3.5 font-serif text-4xl font-bold text-[#111318] sm:text-5xl">
             Frequently Asked Questions
           </h1>
-          <p className="mt-3 text-base leading-[1.7] text-[#DDD7CB] sm:text-lg">
+          <p className="mt-3 text-base leading-[1.7] text-[#252932] sm:text-lg">
             Answers compiled strictly from Westgate Las Vegas Resort &amp; Casino’s verified Google
             Maps listing and official resort overview policies.
           </p>
 
           {/* Search */}
-          <div className="relative mx-auto mt-8 max-w-xl">
-            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#C8C1B4]" />
+          <div className="relative mx-auto mt-7 max-w-xl">
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#454B57]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search check-in, Monorail, EV charging, pets, resort fee..."
               aria-label="Search verified frequently asked questions"
-              className="w-full rounded-xl border border-white/20 bg-[#111116] py-3.5 pr-4 pl-11 text-sm text-[#FAF7F2] placeholder:text-[#C8C1B4] focus:border-[#D4AF37] focus:outline-none sm:text-base"
+              className="w-full rounded-md border border-[#CFC8BB] bg-white py-3.5 pr-4 pl-11 text-sm font-medium text-[#111318] placeholder:text-[#454B57] focus:border-[#141923] focus:outline-none sm:text-base"
             />
           </div>
 
@@ -66,10 +65,10 @@ export function FaqPage() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`rounded-md px-4 py-2 text-xs font-bold transition sm:text-sm ${
                   activeCategory === cat
-                    ? 'bg-[#D4AF37] font-bold text-[#09090B]'
-                    : 'border border-white/20 bg-[#111116] text-[#FAF7F2] hover:border-[#D4AF37]/60'
+                    ? 'bg-[#141923] text-white'
+                    : 'border border-[#CFC8BB] bg-white text-[#111318] hover:border-[#141923]'
                 }`}
               >
                 {cat}
@@ -80,12 +79,14 @@ export function FaqPage() {
       </section>
 
       {/* Accordion List */}
-      <section className="surface-light bg-[#F8F5EE] py-16 text-[#121216] sm:py-20">
+      <section className="bg-white py-14 text-[#111318] sm:py-18">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           {filteredFaqs.length === 0 ? (
-            <div className="rounded-2xl border border-[#121216]/15 bg-white p-10 text-center">
-              <p className="font-serif text-2xl font-bold">No matching questions found</p>
-              <p className="mt-2 text-base text-[#2D2A26]">
+            <div className="rounded-lg border border-[#D8D2C5] bg-[#F7F5F0] p-10 text-center">
+              <p className="font-serif text-2xl font-bold text-[#111318]">
+                No matching questions found
+              </p>
+              <p className="mt-2 text-base text-[#252932]">
                 Try broadening your search terms or contact the 24-hour front desk directly.
               </p>
             </div>
@@ -96,7 +97,7 @@ export function FaqPage() {
                 return (
                   <div
                     key={faq.id}
-                    className="overflow-hidden rounded-2xl border border-[#121216]/15 bg-white shadow-sm"
+                    className="overflow-hidden rounded-lg border border-[#D8D2C5] bg-white shadow-sm"
                   >
                     <h3>
                       <button
@@ -107,37 +108,29 @@ export function FaqPage() {
                         className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                       >
                         <div>
-                          <span className="block font-mono text-xs font-bold tracking-wider text-[#5E450B] uppercase">
+                          <span className="block text-xs font-bold tracking-wide text-[#7A560C] uppercase">
                             {faq.category}
                           </span>
-                          <span className="mt-1 block font-serif text-xl font-bold text-[#121216] sm:text-2xl">
+                          <span className="mt-1 block font-serif text-xl font-bold text-[#111318] sm:text-2xl">
                             {faq.question}
                           </span>
                         </div>
                         <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-[#5E450B] transition-transform duration-200 ${
+                          className={`h-5 w-5 shrink-0 text-[#7A560C] transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />
                       </button>
                     </h3>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          id={`faq-panel-${faq.id}`}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="border-t border-[#121216]/12 bg-[#F8F5EE]/60 px-6 py-5 text-base leading-relaxed text-[#2D2A26]">
-                            {faq.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {isOpen && (
+                      <div
+                        id={`faq-panel-${faq.id}`}
+                        className="border-t border-[#E5E0D5] bg-[#F7F5F0] px-6 py-5 text-base leading-relaxed text-[#252932]"
+                      >
+                        {faq.answer}
+                      </div>
+                    )}
                   </div>
                 )
               })}
@@ -145,23 +138,23 @@ export function FaqPage() {
           )}
 
           {/* Direct 24-Hour Front Desk Card */}
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#121216] p-7 text-[#FAF7F2] sm:flex-row sm:items-center">
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-lg border border-[#CFC8BB] bg-[#F7F5F0] p-7 text-[#111318] sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#E8CA68] uppercase">
+              <p className="text-xs font-bold tracking-[0.12em] text-[#7A560C] uppercase">
                 24-Hour Guest Assistance
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-bold">
+              <h2 className="mt-1 font-serif text-2xl font-bold text-[#111318]">
                 Need Direct Confirmation From the Front Desk?
               </h2>
-              <p className="mt-1.5 text-sm text-[#DDD7CB]">
+              <p className="mt-1.5 text-sm text-[#252932]">
                 Multilingual resort staff speak 10 languages and are available around the clock.
               </p>
             </div>
             <a
               href={BUSINESS_INFO.phone.href}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-3 font-mono text-sm font-bold text-[#09090B] tabular-nums transition hover:bg-[#E8CA68]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#141923] px-5 py-3 text-sm font-bold text-white tabular-nums transition hover:bg-[#232B3A]"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-4 w-4 text-[#E8C56B]" />
               <span>{BUSINESS_INFO.phone.display}</span>
             </a>
           </div>

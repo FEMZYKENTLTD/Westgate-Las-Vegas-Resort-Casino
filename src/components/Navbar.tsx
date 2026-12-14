@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react'
 import {
   Calendar,
   ExternalLink,
@@ -32,16 +31,10 @@ const NAV_ITEMS = [
 export function Navbar({ onOpenBooking }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24)
-      const docHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight
-      if (docHeight > 0) {
-        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)))
-      }
+      setScrolled(window.scrollY > 12)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -57,56 +50,48 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   }, [mobileOpen])
 
   return (
-    <header className="sticky top-0 z-40 w-full">
-      {/* Scroll Progress Champagne Hairline */}
-      <div className="h-[2px] w-full bg-[#09090B]">
-        <div
-          className="h-full bg-gradient-to-r from-[#B89228] via-[#D4AF37] to-[#E8CA68] transition-[width] duration-150"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
-
+    <header className="sticky top-0 z-40 w-full bg-white">
       {/* Top Verified Utility Bar */}
-      <div className="hidden border-b border-white/15 bg-[#050507] text-xs text-[#DDD7CB] lg:block">
+      <div className="hidden border-b border-white/15 bg-[#141923] text-xs text-[#F3F4F6] lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
           <div className="flex items-center gap-4">
             <a
               href={BUSINESS_INFO.links.googleMapsListing}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium text-[#EDE8DD] transition hover:text-[#E8CA68]"
+              className="inline-flex items-center gap-1.5 font-medium text-white transition hover:underline"
             >
-              <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <MapPin className="h-3.5 w-3.5 text-[#E8C56B]" />
               <span>{BUSINESS_INFO.address.full}</span>
-              <ExternalLink className="h-3 w-3 text-[#C8C1B4]" />
+              <ExternalLink className="h-3 w-3 opacity-80" />
             </a>
             <span className="text-white/30">|</span>
             <a
               href={BUSINESS_INFO.links.googleMapsDirections}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#E8CA68] transition hover:text-[#FAF7F2]"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#F4D98C] transition hover:text-white"
             >
-              <Navigation className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <Navigation className="h-3.5 w-3.5" />
               <span>Get Turn-by-Turn Directions</span>
             </a>
             <span className="text-white/30">|</span>
-            <span className="inline-flex items-center gap-1.5 text-[#DDD7CB]">
-              <Train className="h-3.5 w-3.5 text-[#D4AF37]" />
+            <span className="inline-flex items-center gap-1.5 text-[#E5E7EB]">
+              <Train className="h-3.5 w-3.5 text-[#E8C56B]" />
               <span>Onsite Monorail &amp; Vegas Loop</span>
             </span>
           </div>
 
           <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[#FAF7F2] tabular-nums">
-              <Star className="h-3.5 w-3.5 fill-[#D4AF37] text-[#D4AF37]" />
-              <span className="font-semibold">4.1</span>
-              <span className="text-[#DDD7CB]">(30,699 Google Reviews) · 4-Star Hotel</span>
+            <span className="inline-flex items-center gap-1.5 text-white tabular-nums">
+              <Star className="h-3.5 w-3.5 fill-[#E8C56B] text-[#E8C56B]" />
+              <span className="font-bold">4.1</span>
+              <span className="text-[#E5E7EB]">(30,699 Google Reviews) · 4-Star Hotel</span>
             </span>
             <span className="text-white/30">|</span>
             <a
               href={BUSINESS_INFO.phone.href}
-              className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#E8CA68] tabular-nums transition hover:text-[#FAF7F2]"
+              className="inline-flex items-center gap-1.5 font-bold text-[#F4D98C] tabular-nums transition hover:text-white"
             >
               <Phone className="h-3.5 w-3.5" />
               <span>{BUSINESS_INFO.phone.display}</span>
@@ -117,10 +102,8 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
 
       {/* Main Navigation Bar */}
       <div
-        className={`border-b transition-all duration-300 ${
-          scrolled
-            ? 'border-[#D4AF37]/35 bg-[#09090B]/97 shadow-2xl backdrop-blur-md'
-            : 'border-white/15 bg-[#09090B]/94 backdrop-blur-md'
+        className={`border-b bg-white transition-shadow duration-200 ${
+          scrolled ? 'border-[#D8D2C5] shadow-md' : 'border-[#E5E0D5]'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
@@ -130,23 +113,23 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             className="group flex shrink-0 items-center gap-3"
             aria-label="Westgate Las Vegas Resort & Casino Home"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D4AF37]/55 bg-[#111116] transition group-hover:border-[#E8CA68]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#141923] transition group-hover:bg-[#232B3A]">
               <svg viewBox="0 0 40 40" className="h-6 w-6" fill="none" aria-hidden="true">
-                <path d="M20 4L25 14H15L20 4Z" fill="#E8CA68" />
+                <path d="M20 4L25 14H15L20 4Z" fill="#E8C56B" />
                 <path d="M11 8L15.5 16H8.5L11 8Z" fill="#D4AF37" />
                 <path d="M29 8L31.5 16H24.5L29 8Z" fill="#D4AF37" />
                 <path
                   d="M7 19H11L14.5 31L18.5 20.5H21.5L25.5 31L29 19H33L27.5 35H24L20 25L16 35H12.5L7 19Z"
-                  fill="#FAF7F2"
+                  fill="#FFFFFF"
                 />
               </svg>
             </div>
             <div className="leading-tight">
-              <span className="block font-serif text-lg font-bold tracking-[0.08em] text-[#FAF7F2] uppercase sm:text-xl">
-                Westgate
+              <span className="block font-serif text-lg font-bold tracking-[0.04em] text-[#111318] uppercase sm:text-xl">
+                Westgate Las Vegas
               </span>
-              <span className="mt-0.5 block font-mono text-xs font-semibold tracking-[0.12em] text-[#E8CA68] uppercase">
-                Las Vegas Resort &amp; Casino
+              <span className="mt-0.5 block text-xs font-bold tracking-[0.08em] text-[#7A560C] uppercase">
+                Resort &amp; Casino
               </span>
             </div>
           </Link>
@@ -159,10 +142,10 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `relative rounded-md px-3 py-2 text-sm font-medium transition ${
+                  `relative rounded-md px-3 py-2 text-sm transition ${
                     isActive
-                      ? 'font-semibold text-[#E8CA68]'
-                      : 'text-[#EDE8DD] hover:bg-white/[0.06] hover:text-[#FAF7F2]'
+                      ? 'bg-[#F7F5F0] font-bold text-[#111318]'
+                      : 'font-semibold text-[#252932] hover:bg-[#F7F5F0] hover:text-[#111318]'
                   }`
                 }
               >
@@ -170,10 +153,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                   <>
                     <span>{item.label}</span>
                     {isActive && (
-                      <motion.span
-                        layoutId="active-nav-indicator"
-                        className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-[#D4AF37]"
-                      />
+                      <span className="absolute inset-x-3 bottom-0.5 h-[2px] bg-[#7A560C]" />
                     )}
                   </>
                 )}
@@ -188,7 +168,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Get turn-by-turn directions to Westgate Las Vegas"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-[#E8CA68] transition hover:border-[#D4AF37] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#CFC8BB] bg-white text-[#111318] transition hover:border-[#141923] lg:hidden"
             >
               <Navigation className="h-4 w-4" />
             </a>
@@ -196,7 +176,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             <a
               href={BUSINESS_INFO.phone.href}
               aria-label={`Call front desk ${BUSINESS_INFO.phone.display}`}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-[#E8CA68] transition hover:border-[#D4AF37] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#CFC8BB] bg-white text-[#111318] transition hover:border-[#141923] lg:hidden"
             >
               <Phone className="h-4 w-4" />
             </a>
@@ -204,9 +184,9 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             <button
               type="button"
               onClick={() => onOpenBooking()}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-xs font-bold tracking-wider text-[#09090B] uppercase transition hover:bg-[#E8CA68] sm:px-5 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-md bg-[#141923] px-4 py-2.5 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-[#232B3A] sm:px-5 sm:text-sm"
             >
-              <Calendar className="h-4 w-4" />
+              <Calendar className="h-4 w-4 text-[#E8C56B]" />
               <span>Reserve Stay</span>
             </button>
 
@@ -215,7 +195,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label="Toggle navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-[#FAF7F2] transition hover:border-[#D4AF37] xl:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#CFC8BB] bg-white text-[#111318] transition hover:border-[#141923] xl:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -224,58 +204,50 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       </div>
 
       {/* Mobile & Tablet Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
-            className="overflow-hidden border-b border-[#D4AF37]/35 bg-[#111116] xl:hidden"
-          >
-            <nav className="mx-auto max-w-7xl px-4 py-5 sm:px-6" aria-label="Mobile navigation">
-              <div className="grid gap-1.5 sm:grid-cols-2">
-                {NAV_ITEMS.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition ${
-                        isActive
-                          ? 'border border-[#D4AF37]/45 bg-[#D4AF37]/15 font-semibold text-[#E8CA68]'
-                          : 'text-[#FAF7F2] hover:bg-white/[0.06]'
-                      }`
-                    }
-                  >
-                    <span>{item.label}</span>
-                  </NavLink>
-                ))}
-              </div>
+      {mobileOpen && (
+        <div className="border-b border-[#CFC8BB] bg-[#F7F5F0] shadow-lg xl:hidden">
+          <nav className="mx-auto max-w-7xl px-4 py-5 sm:px-6" aria-label="Mobile navigation">
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between rounded-md px-4 py-3 text-base transition ${
+                      isActive
+                        ? 'border border-[#141923] bg-white font-bold text-[#111318]'
+                        : 'font-semibold text-[#252932] hover:bg-white'
+                    }`
+                  }
+                >
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
+            </div>
 
-              <div className="mt-5 grid gap-3 border-t border-white/15 pt-5 sm:grid-cols-2">
-                <a
-                  href={BUSINESS_INFO.phone.href}
-                  className="flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-[#09090B] px-4 py-3 text-sm font-semibold text-[#FAF7F2] hover:border-[#D4AF37]"
-                >
-                  <Phone className="h-4 w-4 text-[#D4AF37]" />
-                  <span>Call {BUSINESS_INFO.phone.display}</span>
-                </a>
-                <a
-                  href={BUSINESS_INFO.links.googleMapsDirections}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-[#09090B] px-4 py-3 text-sm font-semibold text-[#FAF7F2] hover:border-[#D4AF37]"
-                >
-                  <Navigation className="h-4 w-4 text-[#D4AF37]" />
-                  <span>Directions · 3000 Paradise Rd</span>
-                </a>
-              </div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div className="mt-5 grid gap-3 border-t border-[#D8D2C5] pt-5 sm:grid-cols-2">
+              <a
+                href={BUSINESS_INFO.phone.href}
+                className="flex items-center justify-center gap-2 rounded-md border border-[#CFC8BB] bg-white px-4 py-3 text-sm font-bold text-[#111318] hover:border-[#141923]"
+              >
+                <Phone className="h-4 w-4 text-[#7A560C]" />
+                <span>Call {BUSINESS_INFO.phone.display}</span>
+              </a>
+              <a
+                href={BUSINESS_INFO.links.googleMapsDirections}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-md border border-[#CFC8BB] bg-white px-4 py-3 text-sm font-bold text-[#111318] hover:border-[#141923]"
+              >
+                <Navigation className="h-4 w-4 text-[#7A560C]" />
+                <span>Directions · 3000 Paradise Rd</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   )
 }

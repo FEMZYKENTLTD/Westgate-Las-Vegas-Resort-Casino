@@ -82,7 +82,7 @@ describe('Westgate Las Vegas Resort & Casino - Comprehensive Multi-Layer QA Suit
     }
   })
 
-  it('enforces high-contrast WCAG AAA text tokens and forbids sub-12px Tailwind text classes across UI components and pages', () => {
+  it('enforces human-crafted daylight hospitality typography, forbids font-mono/JetBrains Mono, forbids ghost photo overlays, and forbids sub-12px text classes', () => {
     const srcDir = path.resolve(process.cwd(), 'src')
     const uiFiles: string[] = []
     const walkUi = (dir: string) => {
@@ -96,22 +96,22 @@ describe('Westgate Las Vegas Resort & Casino - Comprehensive Multi-Layer QA Suit
     walkUi(srcDir)
 
     const forbiddenTinySize = new RegExp('text-\\[(?:8|9|9\\.5|10|11)px\\]')
-    const forbiddenLowContrastGold = new RegExp('text-\\[#9E7E21\\]')
-    const forbiddenMutedTaupe = new RegExp('text-\\[#A6A196\\]')
+    const forbiddenFontMono = /\bfont-mono\b|JetBrains Mono/
+    const forbiddenGhostOverlay = /\bopacity-35\b|\bhero-text-shadow\b/
 
     for (const filePath of uiFiles) {
       const content = fs.readFileSync(filePath, 'utf8')
       const rel = path.relative(process.cwd(), filePath)
       expect(forbiddenTinySize.test(content), `Sub-12px text class found in ${rel}`).toBe(false)
+      expect(forbiddenFontMono.test(content), `font-mono coding font found in ${rel}`).toBe(false)
       expect(
-        forbiddenLowContrastGold.test(content),
-        `Low-contrast #9E7E21 text found in ${rel}`,
-      ).toBe(false)
-      expect(
-        forbiddenMutedTaupe.test(content),
-        `Muted #A6A196 body text found in ${rel}`,
+        forbiddenGhostOverlay.test(content),
+        `Ghost photo overlay or hero-text-shadow found in ${rel}`,
       ).toBe(false)
     }
+
+    const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8')
+    expect(indexHtml.includes('JetBrains+Mono')).toBe(false)
   })
 
   it('verifies single-source-of-truth business identity & contact constraints', () => {
@@ -201,6 +201,15 @@ describe('Westgate Las Vegas Resort & Casino - Comprehensive Multi-Layer QA Suit
     expect(screen.getAllByText(/30,699/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/11,237/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/KERIFEM DIGITAL VENTURES/).length).toBeGreaterThan(0)
+
+    // Verify unobstructed interactive Home thumbnail strip switches hero showcase cleanly
+    const thumbGroup = screen.getByRole('group', { name: /Featured resort photo thumbnails/i })
+    expect(thumbGroup).toBeTruthy()
+    const superbookThumb = screen.getByRole('button', { name: /SuperBook® Wall/i })
+    fireEvent.click(superbookThumb)
+    expect(
+      screen.getByText(/Panoramic HD video wall inside the World’s Largest Race & Sports SuperBook®/i),
+    ).toBeTruthy()
 
     const reserveBtn = screen.getByRole('button', { name: /Configure Dates & Rates/i })
     fireEvent.click(reserveBtn)
