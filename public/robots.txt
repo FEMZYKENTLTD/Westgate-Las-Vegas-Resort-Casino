@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://westgate-las-vegas-resort-casino.vercel.app/sitemap.xml

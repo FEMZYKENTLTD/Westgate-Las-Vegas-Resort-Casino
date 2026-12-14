@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="10" fill="#141923"/>
+  <rect x="3" y="3" width="58" height="58" rx="8" stroke="#E8C56B" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Marquee Fan Inspiration -->
+  <path d="M32 10L39 24H25L32 10Z" fill="#E8C56B"/>
+  <path d="M21 15L27 26H17L21 15Z" fill="#D4AF37"/>
+  <path d="M43 15L47 26H37L43 15Z" fill="#D4AF37"/>
+  <!-- Monogram W -->
+  <path d="M14 30H19.5L24.5 46L30 32H34L39.5 46L44.5 30H50L42 52H37.5L32 38.5L26.5 52H22L14 30Z" fill="#FFFFFF"/>
+  <rect x="18" y="27" width="28" height="1.5" fill="#E8C56B"/>
+</svg>
